@@ -87,7 +87,23 @@ jobs:
         distribution: 'temurin'
         java-version: '21'
 
+    - name: Check signing secrets
+      id: signing
+      env:
+        APP_KEYSTORE_BASE64: ${{ secrets.APP_KEYSTORE_BASE64 }}
+        APP_KEYSTORE_PASSWORD: ${{ secrets.APP_KEYSTORE_PASSWORD }}
+        APP_KEYSTORE_ALIAS: ${{ secrets.APP_KEYSTORE_ALIAS }}
+        APP_KEY_PASSWORD: ${{ secrets.APP_KEY_PASSWORD }}
+      run: |
+        if [ -n "$APP_KEYSTORE_BASE64" ] && [ -n "$APP_KEYSTORE_PASSWORD" ] && [ -n "$APP_KEYSTORE_ALIAS" ] && [ -n "$APP_KEY_PASSWORD" ]; then
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "enabled=false" >> "$GITHUB_OUTPUT"
+          echo "::notice::Signing secrets not configured; building unsigned release APKs."
+        fi
+
     - name: Decode Keystore
+      if: steps.signing.outputs.enabled == 'true'
       uses: timheuer/base64-to-file@v2.0.0
       id: android_keystore
       with:
@@ -95,12 +111,27 @@ jobs:
         encodedString: ${{ secrets.APP_KEYSTORE_BASE64 }}
 
     - name: Build APK
+      env:
+        SIGNING_ENABLED: ${{ steps.signing.outputs.enabled }}
+        KEYSTORE_PATH: ${{ steps.android_keystore.outputs.filePath }}
+        APP_KEYSTORE_PASSWORD: ${{ secrets.APP_KEYSTORE_PASSWORD }}
+        APP_KEYSTORE_ALIAS: ${{ secrets.APP_KEYSTORE_ALIAS }}
+        APP_KEY_PASSWORD: ${{ secrets.APP_KEY_PASSWORD }}
       run: |
         cd ${{ github.workspace }}/V2rayNG
         echo "sdk.dir=${ANDROID_HOME}" > local.properties
         chmod 755 gradlew
         ./gradlew licenseFdroidReleaseReport -PNDK_VERSION="$NDK_VERSION"
-        ./gradlew assembleRelease -PNDK_VERSION="$NDK_VERSION" -Pandroid.injected.signing.store.file=${{ steps.android_keystore.outputs.filePath }} -Pandroid.injected.signing.store.password=${{ secrets.APP_KEYSTORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.APP_KEYSTORE_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.APP_KEY_PASSWORD }}
+        SIGNING_ARGS=()
+        if [ "$SIGNING_ENABLED" = "true" ]; then
+          SIGNING_ARGS=(
+            "-Pandroid.injected.signing.store.file=$KEYSTORE_PATH"
+            "-Pandroid.injected.signing.store.password=$APP_KEYSTORE_PASSWORD"
+            "-Pandroid.injected.signing.key.alias=$APP_KEYSTORE_ALIAS"
+            "-Pandroid.injected.signing.key.password=$APP_KEY_PASSWORD"
+          )
+        fi
+        ./gradlew assembleRelease -PNDK_VERSION="$NDK_VERSION" "${SIGNING_ARGS[@]}"
     
     - name: Upload arm64-v8a APK
       uses: actions/upload-artifact@v7
