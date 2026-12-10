@@ -34,8 +34,8 @@ import com.v2ray.ang.R
 fun PreferenceGroupHeader(title: String, modifier: Modifier = Modifier) {
     Text(
         text = title,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.secondary,
+        style = com.v2ray.ang.ui.vanadium.VanadiumTypography.labelLarge,
+        color = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.accent,
         modifier = modifier
             .fillMaxWidth()
             .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp)
@@ -58,8 +58,8 @@ fun CollapsiblePreferenceGroupHeader(
     ) {
         Text(
             text = title,
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.secondary,
+            style = com.v2ray.ang.ui.vanadium.VanadiumTypography.labelLarge,
+            color = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.accent,
             modifier = Modifier.weight(1f)
         )
         Icon(

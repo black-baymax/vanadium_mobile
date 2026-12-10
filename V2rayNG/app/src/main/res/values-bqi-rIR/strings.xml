@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">v2rayNG</string>
-    <string name="app_widget_name">آلشت</string>
-    <string name="app_tile_name">آلشت</string>
+    <string name="app_name" translatable="false">Vanadium</string>
+    <string name="app_widget_name">Vanadium</string>
+    <string name="app_tile_name">Vanadium</string>
     <string name="app_tile_first_use">سی کرت ٱولی و کار بوردن ای ویژیی، ٱول ز من برنومه ی سرور ازاف کۊنین</string>
     <string name="navigation_drawer_open">گۊشیڌن نومگه کشاری</string>
     <string name="navigation_drawer_close">بستن نومگه کشاری</string>
@@ -14,7 +14,7 @@
     <string name="pull_down_to_refresh">سی وانۊ کردن، بلگه ن بلم بکشین!</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_service">سرویس v2rayNG</string>
+    <string name="notification_channel_service">سرویس Vanadium</string>
     <string name="notification_channel_subscription_updates">ورۊ کردن اشتراکا</string>
     <string name="notification_channel_connection_checks">واجۊری منپیز</string>
     <string name="notification_action_stop_v2ray">واڌاشتن</string>
@@ -598,4 +598,63 @@
     <string name="action_more">قلوه</string>
     <string name="action_clear">روفتن</string>
     <string name="connection_connected_tv">منپیز هڌ</string>
+
+    <!-- Vanadium -->
+    <string name="vanadium_appearance_title">شیوه و هالت نمایش</string>
+    <string name="vanadium_ui_mode_title">هالت رابت کاربری</string>
+    <string name="vanadium_ui_mode_standard">هالت عادی</string>
+    <string name="vanadium_ui_mode_standard_desc">فهرست کامل سروریا، آزمایش سرعت، رنگیا و تنظیمات پیشرفته.</string>
+    <string name="vanadium_ui_mode_simple">هالت ساده</string>
+    <string name="vanadium_ui_mode_simple_desc">دکمه یا گپ، وضعیت روشن و وصل بیین خودکار وا یک زئن.</string>
+    <string name="vanadium_theme_light_title">پوسته روشن</string>
+    <string name="vanadium_theme_dark_title">پوسته تاریک</string>
+    <string name="vanadium_gradient_wash_title">سایه نرم پس‌زمینه</string>
+    <string name="vanadium_gradient_wash_summary">هاله ملایم روی کارت سرور فعال و پس‌زمینه</string>
+    <string name="vanadium_server_view_title">نمایش کارتی سروریا</string>
+    <string name="vanadium_server_view_summary">نمایش سروریا به جای فهرست فشره به صورت کارت گپ</string>
+    <string name="vanadium_simple_allow_qr_title">نمایش اسکن QR در هالت ساده</string>
+    <string name="vanadium_simple_allow_sub_title">نمایش به‌روزرسانی سرور در هالت ساده</string>
+    <string name="vanadium_filter_all">همه</string>
+    <string name="vanadium_filter_fast">تند</string>
+    <string name="vanadium_filter_active">فعال</string>
+    <string name="vanadium_filter_untested">تست نوابیده</string>
+    <string name="vanadium_view_cards">کارتیا</string>
+    <string name="vanadium_view_list">فهرست</string>
+    <string name="vanadium_timeout">تموم وقت</string>
+    <string name="vanadium_speed_up">فرستادن %1$s</string>
+    <string name="vanadium_speed_down">گرفتن %1$s</string>
+    <string name="vanadium_no_servers_title">هیچ سروری نی</string>
+    <string name="vanadium_no_servers_body">وا اسکن کد QR یا چسباندن لینک یک سرور اضافه کنین.</string>
+    <string name="vanadium_welcome_title">و Vanadium خوش اوویدین</string>
+    <string name="vanadium_welcome_subtitle">هالتی که سی‌تون بهتره انتخاب کنین. هر وقت بتونین من تنظیمات عوضش کنین.</string>
+    <string name="vanadium_welcome_continue">ادامه</string>
+    <string name="vanadium_simple_status_off">وصل نی</string>
+    <string name="vanadium_simple_status_off_detail">هر وقت آماده بیدین دکمه زیره بزنین.</string>
+    <string name="vanadium_simple_status_on">وصل و ایمن</string>
+    <string name="vanadium_simple_status_on_detail">اتصال شمان برقراره و درس کار اکنه.</string>
+    <string name="vanadium_simple_status_picking">در حال پیدا کردن تندترین سرور…</string>
+    <string name="vanadium_simple_status_picking_detail">سروریا تست وابوین و خودکار وصل ابو.</string>
+    <string name="vanadium_simple_status_issue">مشکل من اتصال</string>
+    <string name="vanadium_simple_status_issue_detail">سی رفتن و سرور سالم «درس کردن اتصال» بزنین.</string>
+    <string name="vanadium_simple_tap_connect">بزنین سی وصل بیین</string>
+    <string name="vanadium_simple_tap_disconnect">بزنین سی قطع بیین</string>
+    <string name="vanadium_simple_location_label">سرور الان</string>
+    <string name="vanadium_simple_no_location">سروری انتخاب نوابیده</string>
+    <string name="vanadium_simple_change_location">عوض کردن سرور</string>
+    <string name="vanadium_simple_fix_connection">درس کردن اتصال</string>
+    <string name="vanadium_simple_fix_connection_desc">تست خودکار و وصل بیین و تندترین سرور</string>
+    <string name="vanadium_simple_refresh_servers">به‌روز کردن سروریا</string>
+    <string name="vanadium_simple_scan_qr">اسکن کد QR</string>
+    <string name="vanadium_simple_paste_link">چسباندن لینک</string>
+    <string name="vanadium_simple_switch_standard">رفتن و هالت عادی</string>
+    <string name="vanadium_simple_switch_confirm_title">برین و هالت عادی؟</string>
+    <string name="vanadium_simple_switch_confirm_body">جزئیات کامل سروریا و تنظیمات پیشرفته نشون داده ابون. هر وقت من تنظیمات بتونین برگردین.</string>
+    <string name="vanadium_simple_quality_fast">تند</string>
+    <string name="vanadium_simple_quality_good">خوب</string>
+    <string name="vanadium_simple_quality_slow">یواش</string>
+    <string name="vanadium_simple_quality_untested">تست نوابیده</string>
+    <string name="vanadium_simple_auto_switched">وصل بی و تندترین سرور: %1$s</string>
+    <string name="vanadium_simple_auto_none">سرور سالم پیدا نوابی. فهرست سروریا به‌روز کنین.</string>
+    <string name="vanadium_simple_pick_location_title">انتخاب سرور</string>
+    <string name="vanadium_credits_upstream">ساخته وابیده رو v2rayNG وا طراحی Vanadium و اصول CUI</string>
 </resources>

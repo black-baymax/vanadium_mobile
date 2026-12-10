@@ -1,21 +1,23 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Preserve generic signatures, enclosing method info, and annotations needed by Gson & Kotlin reflection
+-keepattributes Signature,InnerClasses,EnclosingMethod,*Annotation*
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# App DTOs & enums serialized via Gson / Java Serializable
+-keep class com.v2ray.ang.dto.** { *; }
+-keep class com.v2ray.ang.enums.** { *; }
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Native core Go / Xray JNI bindings (also bundled via libv2ray.aar consumer rules)
+-keep class go.** { *; }
+-keep class libv2ray.** { *; }
+-keep class * implements libv2ray.CoreCallbackHandler { *; }
+-keep class * implements libv2ray.ProcessFinder { *; }
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# HEV tun2socks JNI FindClass + RegisterNatives methods in TProxyService
+-keep class com.v2ray.ang.service.TProxyService {
+    static native <methods>;
+}
+
+# MMKV native static initialization
+-keep class com.tencent.mmkv.** { *; }
+
+# AndroidX ProfileInstaller startup verifier
+-keep class androidx.profileinstaller.** { *; }

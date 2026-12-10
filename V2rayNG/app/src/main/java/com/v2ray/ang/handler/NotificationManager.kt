@@ -13,9 +13,11 @@ import androidx.core.app.NotificationCompat
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.core.CoreServiceManager
+import com.v2ray.ang.dto.SpeedTelemetryPayload
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.extension.delay
 import com.v2ray.ang.extension.toSpeedString
+import com.v2ray.ang.helper.MessageHelper
 import com.v2ray.ang.helper.NotificationHelper
 import com.v2ray.ang.ui.mobile.main.MainActivity
 import com.v2ray.ang.util.LogUtil
@@ -24,6 +26,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlin.math.max
 import kotlin.math.min
 
 object NotificationManager {
@@ -147,6 +150,13 @@ object NotificationManager {
             it.cancel()
             speedNotificationJob = null
             updateNotification("", 0, 0)
+            getService()?.let { service ->
+                MessageHelper.sendMsg2UI(
+                    service,
+                    AppConfig.MSG_SPEED_UPDATE,
+                    SpeedTelemetryPayload(0L, 0L),
+                )
+            }
         }
     }
 
@@ -221,6 +231,21 @@ object NotificationManager {
         text.append("•  ${up.toLong().toSpeedString()}↑  ${down.toLong().toSpeedString()}↓\n")
     }
 
+    internal fun computeSpeedTelemetry(
+        proxyUplink: Long,
+        proxyDownlink: Long,
+        directUplink: Long,
+        directDownlink: Long,
+        elapsedSeconds: Double,
+    ): SpeedTelemetryPayload {
+        if (elapsedSeconds <= 0.0 || !elapsedSeconds.isFinite()) {
+            return SpeedTelemetryPayload(0L, 0L)
+        }
+        val up = ((max(0L, proxyUplink) + max(0L, directUplink)) / elapsedSeconds).toLong().coerceAtLeast(0L)
+        val down = ((max(0L, proxyDownlink) + max(0L, directDownlink)) / elapsedSeconds).toLong().coerceAtLeast(0L)
+        return SpeedTelemetryPayload(uplinkBps = up, downlinkBps = down)
+    }
+
     /**
      * Updates the speed notification once.
      * Queries traffic stats, separates proxy and direct, and updates the notification.
@@ -280,6 +305,16 @@ object NotificationManager {
                 directDownlink / sinceLastQueryInSeconds
             )
             updateNotification(text.toString(), proxyTotal, directTotal)
+            val telemetry = computeSpeedTelemetry(
+                proxyUplink = proxyUplink,
+                proxyDownlink = proxyDownlink,
+                directUplink = directUplink,
+                directDownlink = directDownlink,
+                elapsedSeconds = sinceLastQueryInSeconds,
+            )
+            getService()?.let { service ->
+                MessageHelper.sendMsg2UI(service, AppConfig.MSG_SPEED_UPDATE, telemetry)
+            }
         }
         lastQueryTime = queryTime
         return zeroSpeed

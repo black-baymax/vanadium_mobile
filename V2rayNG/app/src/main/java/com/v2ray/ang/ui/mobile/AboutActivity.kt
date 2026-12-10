@@ -68,6 +68,7 @@ fun AboutScreen(
 
     Scaffold(
         contentWindowInsets = WindowInsets(0),
+        containerColor = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.bg,
         topBar = {
             AppTopBar(
                 title = stringResource(R.string.title_about),
@@ -81,6 +82,31 @@ fun AboutScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
         ) {
+            com.v2ray.ang.ui.vanadium.VanadiumCard(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+            ) {
+                androidx.compose.foundation.layout.Row(
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(14.dp),
+                ) {
+                    com.v2ray.ang.ui.vanadium.VanadiumBrandMark(size = 48.dp)
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.app_name),
+                            style = com.v2ray.ang.ui.vanadium.VanadiumTypography.headlineSmall,
+                            color = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.fg,
+                        )
+                        Text(
+                            text = stringResource(R.string.vanadium_credits_upstream),
+                            style = com.v2ray.ang.ui.vanadium.VanadiumTypography.bodySmall,
+                            color = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.textSec,
+                        )
+                    }
+                }
+            }
             SettingsMenuItem(
                 icon = painterResource(R.drawable.ic_source_code_24dp),
                 title = stringResource(R.string.title_source_code),

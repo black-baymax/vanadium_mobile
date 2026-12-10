@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">v2rayNG</string>
-    <string name="app_widget_name">v2rayNG</string>
-    <string name="app_tile_name">v2rayNG</string>
+    <string name="app_name" translatable="false">Vanadium</string>
+    <string name="app_widget_name">Vanadium</string>
+    <string name="app_tile_name">Vanadium</string>
     <string name="app_tile_first_use">Добавьте профиль в приложении перед использованием этой функции.</string>
     <string name="navigation_drawer_open">Открыть панель навигации</string>
     <string name="navigation_drawer_close">Закрыть панель навигации</string>
@@ -14,7 +14,7 @@
     <string name="pull_down_to_refresh">Потяните вниз для обновления!</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_service">Служба v2rayNG</string>
+    <string name="notification_channel_service">Служба Vanadium</string>
     <string name="notification_channel_subscription_updates">Обновления подписок</string>
     <string name="notification_channel_connection_checks">Проверки соединения</string>
     <string name="notification_action_stop_v2ray">Остановить</string>
@@ -602,4 +602,63 @@
     <string name="action_more">Ещё</string>
     <string name="action_clear">Очистить</string>
     <string name="connection_connected_tv">Соединено</string>
+
+    <!-- Vanadium -->
+    <string name="vanadium_appearance_title">Внешний вид и режим</string>
+    <string name="vanadium_ui_mode_title">Режим интерфейса</string>
+    <string name="vanadium_ui_mode_standard">Стандартный режим</string>
+    <string name="vanadium_ui_mode_standard_desc">Полный список серверов, замеры задержки, темы и расширенные настройки.</string>
+    <string name="vanadium_ui_mode_simple">Простой режим</string>
+    <string name="vanadium_ui_mode_simple_desc">Крупные кнопки, понятный статус и автоматическое подключение одним нажатием.</string>
+    <string name="vanadium_theme_light_title">Светлая палитра</string>
+    <string name="vanadium_theme_dark_title">Тёмная палитра</string>
+    <string name="vanadium_gradient_wash_title">Мягкий градиент</string>
+    <string name="vanadium_gradient_wash_summary">Лёгкое свечение на активных карточках серверов и фоне</string>
+    <string name="vanadium_server_view_title">Карточки серверов</string>
+    <string name="vanadium_server_view_summary">Показывать серверы в виде карточек вместо компактного списка</string>
+    <string name="vanadium_simple_allow_qr_title">Сканер QR в простом режиме</string>
+    <string name="vanadium_simple_allow_sub_title">Обновление серверов в простом режиме</string>
+    <string name="vanadium_filter_all">Все</string>
+    <string name="vanadium_filter_fast">Быстрые</string>
+    <string name="vanadium_filter_active">Активный</string>
+    <string name="vanadium_filter_untested">Не проверены</string>
+    <string name="vanadium_view_cards">Карточки</string>
+    <string name="vanadium_view_list">Список</string>
+    <string name="vanadium_timeout">Тайм-аут</string>
+    <string name="vanadium_speed_up">Отдача %1$s</string>
+    <string name="vanadium_speed_down">Приём %1$s</string>
+    <string name="vanadium_no_servers_title">Нет настроенных серверов</string>
+    <string name="vanadium_no_servers_body">Добавьте сервер, отсканировав QR-код или вставив ссылку.</string>
+    <string name="vanadium_welcome_title">Добро пожаловать в Vanadium</string>
+    <string name="vanadium_welcome_subtitle">Выберите удобный интерфейс. Его всегда можно переключить в настройках.</string>
+    <string name="vanadium_welcome_continue">Продолжить</string>
+    <string name="vanadium_simple_status_off">Не подключено</string>
+    <string name="vanadium_simple_status_off_detail">Нажмите большую кнопку ниже, когда будете готовы подключиться.</string>
+    <string name="vanadium_simple_status_on">Подключено и защищено</string>
+    <string name="vanadium_simple_status_on_detail">Соединение активно и работает нормально.</string>
+    <string name="vanadium_simple_status_picking">Поиск самого быстрого сервера…</string>
+    <string name="vanadium_simple_status_picking_detail">Проверяем доступные серверы и подключаемся автоматически.</string>
+    <string name="vanadium_simple_status_issue">Проблема с подключением</string>
+    <string name="vanadium_simple_status_issue_detail">Нажмите «Исправить», чтобы перейти на рабочий сервер.</string>
+    <string name="vanadium_simple_tap_connect">Подключить</string>
+    <string name="vanadium_simple_tap_disconnect">Отключить</string>
+    <string name="vanadium_simple_location_label">Текущий сервер</string>
+    <string name="vanadium_simple_no_location">Сервер не выбран</string>
+    <string name="vanadium_simple_change_location">Сменить сервер</string>
+    <string name="vanadium_simple_fix_connection">Исправить связь</string>
+    <string name="vanadium_simple_fix_connection_desc">Автоматически выбрать и подключить самый быстрый сервер</string>
+    <string name="vanadium_simple_refresh_servers">Обновить серверы</string>
+    <string name="vanadium_simple_scan_qr">Сканировать QR</string>
+    <string name="vanadium_simple_paste_link">Вставить ссылку</string>
+    <string name="vanadium_simple_switch_standard">Перейти в стандартный режим</string>
+    <string name="vanadium_simple_switch_confirm_title">Перейти в стандартный режим?</string>
+    <string name="vanadium_simple_switch_confirm_body">Откроются все параметры серверов, темы и настройки. Вернуться в простой режим можно в настройках.</string>
+    <string name="vanadium_simple_quality_fast">Быстро</string>
+    <string name="vanadium_simple_quality_good">Хорошо</string>
+    <string name="vanadium_simple_quality_slow">Медленно</string>
+    <string name="vanadium_simple_quality_untested">Не проверено</string>
+    <string name="vanadium_simple_auto_switched">Подключено к быстрому серверу: %1$s</string>
+    <string name="vanadium_simple_auto_none">Рабочие серверы не найдены. Попробуйте обновить список.</string>
+    <string name="vanadium_simple_pick_location_title">Выберите сервер</string>
+    <string name="vanadium_credits_upstream">На базе v2rayNG с эстетикой Vanadium и принципами дизайна CUI</string>
 </resources>

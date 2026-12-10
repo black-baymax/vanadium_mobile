@@ -1,6 +1,7 @@
 package com.v2ray.ang.ui.tv.main
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -46,15 +47,16 @@ import androidx.compose.ui.unit.sp
 import com.v2ray.ang.R
 import com.v2ray.ang.dto.GroupMapItem
 import com.v2ray.ang.dto.LocateTarget
-import com.v2ray.ang.ui.mobile.compose.colorConfigType
-import com.v2ray.ang.ui.mobile.compose.colorFabActive
-import com.v2ray.ang.ui.mobile.compose.colorPing
-import com.v2ray.ang.ui.mobile.compose.colorPingRed
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
 import com.v2ray.ang.ui.mobile.main.MainAction
 import com.v2ray.ang.ui.mobile.main.MainUiState
 import com.v2ray.ang.ui.mobile.main.component.ServerGroupUiState
 import com.v2ray.ang.ui.mobile.main.component.ServerRowUiModel
+import com.v2ray.ang.ui.vanadium.CountryBadge
+import com.v2ray.ang.ui.vanadium.LatencyBadge
+import com.v2ray.ang.ui.vanadium.LocalVanadiumColors
+import com.v2ray.ang.ui.vanadium.VanadiumMonoStyle
+import com.v2ray.ang.ui.vanadium.VanadiumTypography
 import sh.calvin.reorderable.ReorderableCollectionItemScope
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyGridState
@@ -192,6 +194,7 @@ internal fun TvProfileRowLayout(
     actions: @Composable RowScope.() -> Unit,
     details: @Composable () -> Unit
 ) {
+    val colors = LocalVanadiumColors.current
     val direction = LocalLayoutDirection.current
     val selectedDescription = if (selected) stringResource(R.string.acc_selected_server) else null
     Row(
@@ -206,22 +209,36 @@ internal fun TvProfileRowLayout(
                     val startInset = 6.dp.toPx()
                     val x = if (direction == LayoutDirection.Rtl) size.width - startInset - width else startInset
                     drawRect(
-                        color = colorFabActive, topLeft = Offset(x, verticalInset),
-                        size = Size(width, (size.height - verticalInset * 2).coerceAtLeast(0f))
+                        color = colors.accent,
+                        topLeft = Offset(x, verticalInset),
+                        size = Size(width, (size.height - verticalInset * 2).coerceAtLeast(0f)),
                     )
                 }
             }
-            .then(interaction)
+            .then(interaction),
     ) {
         Spacer(Modifier.width(10.dp))
-        Column(Modifier
-            .weight(1f)
-            .padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 8.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(
+            Modifier
+                .weight(1f)
+                .padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
+        ) {
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                CountryBadge(
+                    code = model.countryCode,
+                    colorArgb = model.countryColorArgb,
+                )
                 Text(
-                    model.remarks, Modifier.weight(1f),
-                    style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Paragraph),
-                    maxLines = 2, overflow = TextOverflow.Ellipsis
+                    model.remarks,
+                    Modifier.weight(1f),
+                    style = VanadiumTypography.titleMedium.copy(lineBreak = LineBreak.Paragraph),
+                    color = colors.fg,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 actions()
             }
@@ -232,43 +249,63 @@ internal fun TvProfileRowLayout(
 
 @Composable
 internal fun RowScope.TvProfileAddress(model: ServerRowUiModel) {
+    val colors = LocalVanadiumColors.current
     SubscriptionBadge(model.subscriptionBadge)
     if (model.subscriptionBadge.isNotBlank()) Spacer(Modifier.width(8.dp))
     Text(
-        model.statistics, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis
+        model.statistics,
+        Modifier.weight(1f),
+        style = VanadiumMonoStyle,
+        color = colors.textSec,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
     )
 }
 
 @Composable
 internal fun TvProfileType(type: String) {
-    Text(
-        type, style = MaterialTheme.typography.bodySmall, color = colorConfigType,
-        maxLines = 1, overflow = TextOverflow.Ellipsis
-    )
+    val colors = LocalVanadiumColors.current
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(6.dp)
+    Box(
+        modifier = Modifier
+            .clip(shape)
+            .background(colors.surfaceMuted)
+            .padding(horizontal = 7.dp, vertical = 2.dp),
+    ) {
+        Text(
+            type,
+            style = VanadiumMonoStyle.copy(fontSize = 10.sp),
+            color = colors.accent,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 @Composable
 private fun SubscriptionBadge(text: String) {
     if (text.isBlank()) return
+    val colors = LocalVanadiumColors.current
     Box(
         Modifier
-            .size(24.dp)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)),
-        contentAlignment = Alignment.Center
+            .size(22.dp)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(6.dp))
+            .background(colors.accentSubtle),
+        contentAlignment = Alignment.Center,
     ) {
-        Text(text.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+        Text(
+            text.uppercase(),
+            style = VanadiumMonoStyle.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+            color = colors.accent,
+        )
     }
 }
 
 @Composable
 internal fun TvProfileTestResult(delayMillis: Long) {
-    Text(
-        if (delayMillis == 0L) "" else stringResource(R.string.server_test_delay_value, delayMillis),
-        style = MaterialTheme.typography.bodySmall,
-        color = if (delayMillis < 0L) colorPingRed else colorPing,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis
+    if (delayMillis == 0L) return
+    LatencyBadge(
+        delayMillis = delayMillis,
+        compact = true,
     )
 }

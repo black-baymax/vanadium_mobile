@@ -1,191 +1,170 @@
 package com.v2ray.ang.ui.mobile.main.component
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.absolutePadding
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.FloatingActionButton
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.LineHeightStyle
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.compose.colorFabActive
-import com.v2ray.ang.ui.mobile.compose.colorFabInactiveDark
-import com.v2ray.ang.ui.mobile.compose.colorFabInactiveLight
 import com.v2ray.ang.ui.mobile.main.MainAction
-import kotlinx.coroutines.launch
+import com.v2ray.ang.ui.mobile.main.SpeedTelemetryState
+import com.v2ray.ang.ui.vanadium.LocalVanadiumColors
+import com.v2ray.ang.ui.vanadium.LocalVanadiumTokens
+import com.v2ray.ang.ui.vanadium.SpeedSparkbar
+import com.v2ray.ang.ui.vanadium.VanadiumTypography
+import com.v2ray.ang.ui.vanadium.vanadiumPressScale
+import kotlinx.coroutines.flow.StateFlow
 
-private val KNOB_SIZE = 56.dp
-private val BAR_MAX_WIDTH = 480.dp
-private const val TEXT_MAX_SP = 14f
-private const val TEXT_MIN_SP = 10f
-private const val TEXT_LINE_HEIGHT_FACTOR = 1.3f
-
-/**
- * Connection status bar: a rounded track with the status message and the round connect button.
- *
- * The button always sits on the physical right edge, in left-to-right and right-to-left languages
- * alike, and never moves, so the bar can be used with one hand. The message is start-aligned (left
- * in LTR, right in RTL, next to the button). Tapping the track tests the current server. On wide
- * screens the bar is capped at [BAR_MAX_WIDTH] and centered.
- */
 @Composable
 fun MainBottomBar(
     displayText: String,
     isRunning: Boolean,
     isDarkTheme: Boolean,
     onAction: (MainAction) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    speedTelemetry: StateFlow<SpeedTelemetryState>? = null,
 ) {
-    val scope = rememberCoroutineScope()
-    val rotationAnim = remember { Animatable(0f) }
-    val textLayoutDirection = LocalLayoutDirection.current
+    val colors = LocalVanadiumColors.current
+    val tokens = LocalVanadiumTokens.current
+    val dockShape = RoundedCornerShape(tokens.radiusXl)
+    val buttonShape = RoundedCornerShape(tokens.radiusLg)
+    val buttonInteraction = remember { MutableInteractionSource() }
 
-    LaunchedEffect(isRunning) {
-        if (!isRunning) {
-            rotationAnim.snapTo(0f)
-        }
+    val containerColor = if (isRunning) colors.surfaceRaised else colors.surface
+    val borderColor = if (isRunning) {
+        colors.accent.copy(alpha = if (isDarkTheme) 0.45f else 0.35f)
+    } else {
+        colors.border
     }
-
-    // The track is tall enough for two lines of text at the largest size (at the current font scale), so
-    // its height is the same whether the message takes one line or two, in every language.
-    val twoLinesHeight = with(LocalDensity.current) {
-        (TEXT_MAX_SP * TEXT_LINE_HEIGHT_FACTOR * 2).sp.toDp()
-    }
-    val trackHeight = maxOf(KNOB_SIZE + 4.dp, twoLinesHeight + 20.dp)
-    val knobInset = (trackHeight - KNOB_SIZE) / 2
 
     Box(
         modifier = modifier
-            // On wide screens (tablets, landscape) the bar keeps a phone-like width and stays centered
-            // instead of stretching across the whole screen.
-            .widthIn(max = BAR_MAX_WIDTH)
             .fillMaxWidth()
-            .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 14.dp)
+            .navigationBarsPadding()
+            .padding(horizontal = 12.dp, vertical = 10.dp),
     ) {
-        // Forced left-to-right so that the button stays on the physical right edge in every language;
-        // the message below gets the real layout direction back.
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            Box(
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = dockShape,
+            color = containerColor,
+            border = BorderStroke(1.dp, borderColor),
+            shadowElevation = if (isDarkTheme) 0.dp else 4.dp,
+        ) {
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(trackHeight)
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                // The clipped layer is separate from the button so its shadow is never cut off.
-                Box(
+                Row(
                     modifier = Modifier
-                        .matchParentSize()
-                        .shadow(elevation = 3.dp, shape = CircleShape)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                        .clickable(onClick = { onAction(MainAction.TestCurrentServer) })
-                )
-                CompositionLocalProvider(LocalLayoutDirection provides textLayoutDirection) {
+                        .weight(1f)
+                        .clip(RoundedCornerShape(tokens.radiusMd))
+                        .clickable { onAction(MainAction.TestCurrentServer) }
+                        .padding(vertical = 4.dp, horizontal = 4.dp)
+                        .semantics { contentDescription = displayText },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
                     Box(
                         modifier = Modifier
-                            .align(Alignment.CenterStart)
-                            .fillMaxWidth()
-                            // Room for the button on the right; absolute so it does not flip with the language.
-                            .absolutePadding(left = 20.dp, right = KNOB_SIZE + knobInset + 8.dp),
-                        contentAlignment = Alignment.CenterStart
+                            .size(10.dp)
+                            .clip(CircleShape)
+                            .background(if (isRunning) colors.success else colors.textMuted),
+                    )
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(3.dp),
                     ) {
-                        // At most two lines of a fixed line height, shrinking the font if needed, so a longer
-                        // message (for example a ping result in Persian) never makes the bar taller.
-                        var fontSizeSp by remember(displayText) { mutableFloatStateOf(TEXT_MAX_SP) }
                         Text(
                             text = displayText,
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                fontSize = fontSizeSp.sp,
-                                lineHeight = (fontSizeSp * TEXT_LINE_HEIGHT_FACTOR).sp,
-                                lineHeightStyle = LineHeightStyle(
-                                    alignment = LineHeightStyle.Alignment.Center,
-                                    trim = LineHeightStyle.Trim.None
-                                )
-                            ),
-                            textAlign = TextAlign.Start,
-                            maxLines = 2,
+                            style = VanadiumTypography.titleSmall,
+                            color = colors.fg,
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            onTextLayout = { layout ->
-                                if (layout.hasVisualOverflow && fontSizeSp > TEXT_MIN_SP) {
-                                    fontSizeSp = (fontSizeSp - 1f).coerceAtLeast(TEXT_MIN_SP)
-                                }
-                            },
-                            modifier = Modifier.semantics { contentDescription = displayText }
                         )
+                        if (speedTelemetry != null) {
+                            IsolatedDockSpeedTelemetry(
+                                speedTelemetry = speedTelemetry,
+                                isRunning = isRunning,
+                            )
+                        }
                     }
                 }
-                FloatingActionButton(
-                    onClick = {
-                        if (!isRunning) {
-                            scope.launch {
-                                rotationAnim.animateTo(
-                                    targetValue = 720f,
-                                    animationSpec = tween(durationMillis = 3000)
-                                )
-                            }
-                        }
-                        onAction(MainAction.ToggleService)
-                    },
+
+                val toggleDesc = stringResource(
+                    if (isRunning) R.string.acc_stop else R.string.acc_start,
+                )
+                val btnBg = if (isRunning) colors.success else colors.accent
+                val btnFg = if (isRunning) Color.White else colors.accentFg
+
+                Button(
+                    onClick = { onAction(MainAction.ToggleService) },
+                    shape = buttonShape,
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = btnBg,
+                        contentColor = btnFg,
+                    ),
+                    interactionSource = buttonInteraction,
                     modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .padding(end = knobInset)
-                        .size(KNOB_SIZE),
-                    shape = CircleShape,
-                    containerColor = if (isRunning) colorFabActive
-                    else if (isDarkTheme) colorFabInactiveDark
-                    else colorFabInactiveLight
+                        .defaultMinSize(minWidth = 54.dp, minHeight = 46.dp)
+                        .vanadiumPressScale(buttonInteraction)
+                        .semantics { contentDescription = toggleDesc },
                 ) {
                     Icon(
-                        painter = if (isRunning) painterResource(R.drawable.ic_stop_24dp)
-                        else painterResource(R.drawable.ic_play_24dp),
-                        contentDescription = stringResource(
-                            if (isRunning) R.string.acc_stop else R.string.acc_start
-                        ),
-                        tint = Color.White,
-                        modifier = Modifier
-                            .size(24.dp)
-                            .graphicsLayer { rotationZ = rotationAnim.value }
+                        painter = painterResource(R.drawable.ic_lucide_power),
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
                     )
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun IsolatedDockSpeedTelemetry(
+    speedTelemetry: StateFlow<SpeedTelemetryState>,
+    isRunning: Boolean,
+) {
+    val telemetry by speedTelemetry.collectAsStateWithLifecycle()
+    if (isRunning && telemetry.hasSample) {
+        SpeedSparkbar(
+            uplinkBps = telemetry.uplinkBps,
+            downlinkBps = telemetry.downlinkBps,
+            isConnected = true,
+        )
     }
 }

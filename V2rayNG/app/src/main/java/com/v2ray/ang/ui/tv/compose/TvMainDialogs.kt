@@ -76,7 +76,7 @@ internal fun TvDialogButton(
     focusRequester: FocusRequester? = null,
     enabled: Boolean = true
 ) {
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(12.dp)
     Button(
         onClick = onClick,
         enabled = enabled,

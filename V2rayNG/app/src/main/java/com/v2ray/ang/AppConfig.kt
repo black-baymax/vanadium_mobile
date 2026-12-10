@@ -94,6 +94,14 @@ object AppConfig {
     const val PREF_AUTO_REMOVE_INVALID_AFTER_TEST = "pref_auto_remove_invalid_after_test"
     const val PREF_AUTO_SORT_AFTER_TEST = "pref_auto_sort_after_test"
     const val PREF_REAL_PING_CONCURRENCY = "pref_real_ping_concurrency"
+    const val PREF_VANADIUM_LIGHT_THEME = "pref_vanadium_light_theme"
+    const val PREF_VANADIUM_DARK_THEME = "pref_vanadium_dark_theme"
+    const val PREF_VANADIUM_UI_MODE = "pref_vanadium_ui_mode"
+    const val PREF_VANADIUM_ONBOARDING_DONE = "pref_vanadium_onboarding_done"
+    const val PREF_VANADIUM_SERVER_VIEW_MODE = "pref_vanadium_server_view_mode"
+    const val PREF_VANADIUM_GRADIENT_WASH = "pref_vanadium_gradient_wash"
+    const val PREF_VANADIUM_SIMPLE_ALLOW_QR = "pref_vanadium_simple_allow_qr"
+    const val PREF_VANADIUM_SIMPLE_ALLOW_SUB_REFRESH = "pref_vanadium_simple_allow_sub_refresh"
 
     /** Cache keys. */
     const val CACHE_SUBSCRIPTION_ID = "cache_subscription_id"
@@ -135,11 +143,11 @@ object AppConfig {
     const val GITHUB_RAW_URL = "https://raw.githubusercontent.com"
     const val GITHUB_DOWNLOAD_URL = "$GITHUB_URL/%s/releases/latest/download"
     const val ANDROID_PACKAGE_NAME_LIST_URL = "$GITHUB_RAW_URL/2dust/androidpackagenamelist/master/proxy.txt"
-    const val APP_URL = "$GITHUB_URL/2dust/v2rayNG"
-    const val APP_API_URL = "https://api.github.com/repos/2dust/v2rayNG/releases"
+    const val APP_URL = "$GITHUB_URL/black-baymax/vanadium_mobile"
+    const val APP_API_URL = "https://api.github.com/repos/black-baymax/vanadium_mobile/releases"
     const val APP_ISSUES_URL = "$APP_URL/issues"
-    const val APP_WIKI_MODE = "$APP_URL/wiki/Mode"
-    const val APP_PRIVACY_POLICY = "$GITHUB_RAW_URL/2dust/v2rayNG/master/CR.md"
+    const val APP_WIKI_MODE = "$GITHUB_URL/2dust/v2rayNG/wiki/Mode"
+    const val APP_PRIVACY_POLICY = "$GITHUB_RAW_URL/black-baymax/vanadium_mobile/main/CR.md"
     const val APP_PROMOTION_URL = "aHR0cHM6Ly85LjIzNDQ1Ni54eXovYWJjLmh0bWw="
     const val TG_CHANNEL_URL = "https://t.me/github_2dust"
     const val DELAY_TEST_URL = "https://www.gstatic.com/generate_204"
@@ -211,6 +219,7 @@ object AppConfig {
     const val MSG_SUB_UPDATE_START = 8
     const val MSG_SUB_UPDATE_CANCEL = 81
     const val MSG_SUB_UPDATE_FINISH = 82
+    const val MSG_SPEED_UPDATE = 91
 
     /** Notification channel IDs and names. */
     // Use a new ID because Android does not let an app raise an existing channel's importance.

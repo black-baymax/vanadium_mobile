@@ -21,6 +21,14 @@ object SettingsChangeManager {
         AppConfig.PREF_UI_MODE_NIGHT,
         AppConfig.PREF_DYNAMIC_COLOR,
         AppConfig.PREF_IS_BOOTED,
+        AppConfig.PREF_VANADIUM_LIGHT_THEME,
+        AppConfig.PREF_VANADIUM_DARK_THEME,
+        AppConfig.PREF_VANADIUM_UI_MODE,
+        AppConfig.PREF_VANADIUM_ONBOARDING_DONE,
+        AppConfig.PREF_VANADIUM_SERVER_VIEW_MODE,
+        AppConfig.PREF_VANADIUM_GRADIENT_WASH,
+        AppConfig.PREF_VANADIUM_SIMPLE_ALLOW_QR,
+        AppConfig.PREF_VANADIUM_SIMPLE_ALLOW_SUB_REFRESH,
     )
 
     /**

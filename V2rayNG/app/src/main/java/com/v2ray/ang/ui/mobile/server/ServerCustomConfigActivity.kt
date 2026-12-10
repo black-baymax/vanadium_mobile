@@ -267,7 +267,7 @@ fun ServerCustomConfigScreen(
         textFieldState.text.toString().count { it == '\n' } + 1
     }
     val lineNumberStyle = TextStyle(
-        fontFamily = FontFamily.Monospace,
+        fontFamily = com.v2ray.ang.ui.vanadium.GeistMonoFontFamily,
         fontSize = EditorConstants.FONT_SIZE,
         lineHeight = EditorConstants.LINE_HEIGHT,
     )
@@ -478,7 +478,7 @@ fun ServerCustomConfigScreen(
                                     if (it.isFocused) focusedField = CustomEditorField.Json
                                 },
                             textStyle = TextStyle(
-                                fontFamily = FontFamily.Monospace,
+                                fontFamily = com.v2ray.ang.ui.vanadium.GeistMonoFontFamily,
                                 fontSize = EditorConstants.FONT_SIZE,
                                 lineHeight = EditorConstants.LINE_HEIGHT,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -494,7 +494,7 @@ fun ServerCustomConfigScreen(
                                         Text(
                                             text = "{ }",
                                             style = TextStyle(
-                                                fontFamily = FontFamily.Monospace,
+                                                fontFamily = com.v2ray.ang.ui.vanadium.GeistMonoFontFamily,
                                                 fontSize = EditorConstants.FONT_SIZE,
                                                 lineHeight = EditorConstants.LINE_HEIGHT,
                                                 color = MaterialTheme.colorScheme.onSurface.copy(

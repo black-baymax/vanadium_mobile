@@ -19,6 +19,7 @@ import com.v2ray.ang.dto.ConnectionTestResult
 import com.v2ray.ang.dto.GroupMapItem
 import com.v2ray.ang.dto.LocateTarget
 import com.v2ray.ang.dto.RealPingResult
+import com.v2ray.ang.dto.SpeedTelemetryPayload
 import com.v2ray.ang.dto.TestServiceMessage
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.dto.entities.ServerAffiliationInfo
@@ -34,14 +35,19 @@ import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.handler.SettingsManager
 import com.v2ray.ang.handler.SubscriptionUpdater
 import com.v2ray.ang.helper.MessageHelper
+import com.v2ray.ang.ui.mobile.main.AutoPickState
 import com.v2ray.ang.ui.mobile.main.MainAction
 import com.v2ray.ang.ui.mobile.main.MainServiceEvent
 import com.v2ray.ang.ui.mobile.main.MainStatus
 import com.v2ray.ang.ui.mobile.main.MainTestRequests
 import com.v2ray.ang.ui.mobile.main.MainUiState
+import com.v2ray.ang.ui.mobile.main.ServerStatusFilter
+import com.v2ray.ang.ui.mobile.main.SpeedTelemetryState
 import com.v2ray.ang.ui.mobile.main.component.ServerGroupUiState
 import com.v2ray.ang.ui.mobile.main.component.ServerRowUiModel
 import com.v2ray.ang.ui.mobile.main.component.buildServerRowUiModel
+import com.v2ray.ang.ui.mobile.main.component.filterServerRows
+import com.v2ray.ang.ui.vanadium.simple.pickFastestServerGuid
 import com.v2ray.ang.util.LogUtil
 import com.v2ray.ang.util.Utils
 import kotlinx.coroutines.CancellationException
@@ -53,9 +59,12 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -145,6 +154,10 @@ class MainViewModel(
 
                 AppConfig.MSG_SUB_UPDATE_FINISH -> MainServiceEvent.SubUpdateFinish
 
+                AppConfig.MSG_SPEED_UPDATE -> safeIntent
+                    .serializable<SpeedTelemetryPayload>("content")
+                    ?.let { MainServiceEvent.SpeedUpdated(it.uplinkBps, it.downlinkBps) }
+
                 else -> null
             }
             event?.let { mainServiceEventChannel.trySend(it) }
@@ -191,6 +204,12 @@ class MainViewModel(
     )
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
 
+    private val _speedTelemetry = MutableStateFlow(SpeedTelemetryState())
+    val speedTelemetry: StateFlow<SpeedTelemetryState> = _speedTelemetry.asStateFlow()
+
+    private val _autoConnectRequests = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val autoConnectRequests: SharedFlow<Unit> = _autoConnectRequests.asSharedFlow()
+
     // ---------- Keyword filtering ----------
     private var filterJob: Job? = null
 
@@ -211,6 +230,7 @@ class MainViewModel(
 
     private val testRequests = MainTestRequests()
     private var bulkTestJob: Job? = null
+    private var pendingAutoConnectRequestId: String? = null
 
     private val initialPageReady = CompletableDeferred<Unit>()
 
@@ -283,6 +303,10 @@ class MainViewModel(
 
             is MainServiceEvent.MeasureConfigCancelled -> {
                 if (testRequests.completeBulk(event.requestId) != null) {
+                    if (pendingAutoConnectRequestId == event.requestId) {
+                        pendingAutoConnectRequestId = null
+                        _uiState.update { it.copy(autoPickState = AutoPickState.IDLE) }
+                    }
                     cancelPendingTestResults()
                     resetTestStatus()
                 }
@@ -290,6 +314,18 @@ class MainViewModel(
 
             MainServiceEvent.SubUpdateFinish -> {
                 setupGroupTab(forceRefresh = true)
+            }
+
+            is MainServiceEvent.SpeedUpdated -> {
+                _speedTelemetry.value = if (uiState.value.isRunning) {
+                    SpeedTelemetryState(
+                        uplinkBps = event.uplinkBps,
+                        downlinkBps = event.downlinkBps,
+                        hasSample = true,
+                    )
+                } else {
+                    SpeedTelemetryState()
+                }
             }
         }
     }
@@ -388,6 +424,14 @@ class MainViewModel(
             MainAction.RefreshGroups -> setupGroupTab(forceRefresh = true)
             MainAction.TestAllServers -> testAllRealPing(true)
             MainAction.TestRealAllServers -> testAllRealPing()
+            MainAction.AutoSelectFastestAndConnect -> autoSelectFastestAndConnect()
+            MainAction.ClearAutoPickError -> _uiState.update {
+                if (it.autoPickState == AutoPickState.NO_WORKING_SERVER) {
+                    it.copy(autoPickState = AutoPickState.IDLE)
+                } else {
+                    it
+                }
+            }
             MainAction.RemoveAllServers -> removeAllServerAsync()
             MainAction.RemoveDuplicateServers -> removeDuplicateServerAsync()
             MainAction.RemoveInvalidServers -> removeInvalidServerAsync()
@@ -398,6 +442,7 @@ class MainViewModel(
             is MainAction.SelectServer -> updateSelectedGuid(action.guid)
             is MainAction.RemoveServer -> removeServerAndRefresh(action.guid)
             is MainAction.Search -> filterConfig(action.query)
+            is MainAction.SetStatusFilter -> setStatusFilter(action.filter)
             is MainAction.ImportBatchConfig -> importBatchConfig(action.configText)
             MainAction.ImportClipboard -> importClipboardAsync()
             is MainAction.ShareClipboard -> {
@@ -501,12 +546,15 @@ class MainViewModel(
     }
 
     private fun updateGroupUi(groupId: String, servers: List<ServersCache>) {
-        val keyword = uiState.value.searchQuery.trim()
+        val state = uiState.value
+        val keyword = state.searchQuery.trim()
         val filteredServers = applyKeywordFilter(servers, keyword)
+        val builtRows = buildServerRows(groupId, filteredServers)
+        val displayRows = filterServerRows(builtRows, state.statusFilter, state.selectedGuid)
         mutableServerGroupState(groupId).value = ServerGroupUiState(
             servers = filteredServers,
-            rows = buildServerRows(groupId, filteredServers),
-            isFiltered = keyword.isNotEmpty()
+            rows = displayRows,
+            isFiltered = keyword.isNotEmpty() || state.statusFilter != ServerStatusFilter.ALL
         )
     }
 
@@ -873,9 +921,36 @@ class MainViewModel(
         }
     }
 
+    fun setStatusFilter(filter: ServerStatusFilter) {
+        if (filter == uiState.value.statusFilter) return
+        _uiState.update { it.copy(statusFilter = filter) }
+        refreshVisibleGroupsFromCache(immediate = true)
+    }
+
+    private fun refreshVisibleGroupsFromCache(immediate: Boolean) {
+        filterJob?.cancel()
+        filterJob = viewModelScope.launch(defaultDispatcher) {
+            if (!immediate) delay(300)
+            val snapshot = cacheMutex.withLock { groupDataCache.toMap() }
+            ensureActive()
+            snapshot.forEach { (groupId, servers) ->
+                ensureActive()
+                updateGroupUi(groupId, servers)
+            }
+        }
+    }
+
     fun updateSelectedGuid(guid: String) {
         setSelectServer(guid)
-        _uiState.update { it.copy(selectedGuid = guid) }
+        _uiState.update {
+            it.copy(
+                selectedGuid = guid,
+                autoPickState = AutoPickState.IDLE,
+            )
+        }
+        if (uiState.value.statusFilter == ServerStatusFilter.ACTIVE) {
+            refreshVisibleGroupsFromCache(immediate = true)
+        }
     }
 
     fun refreshSelectedGuid() {
@@ -930,11 +1005,19 @@ class MainViewModel(
 
     // ---------- Testing ----------
     fun cancelAllPing() {
+        pendingAutoConnectRequestId = null
         bulkTestJob?.cancel()
         bulkTestJob = null
         testRequests.cancelBulk()
         testRequests.invalidateCurrent()
         cancelPendingTestResults()
+        _uiState.update { state ->
+            if (state.autoPickState == AutoPickState.TESTING) {
+                state.copy(autoPickState = AutoPickState.IDLE)
+            } else {
+                state
+            }
+        }
         resetTestStatus()
         cancelAllPingService()
     }
@@ -956,6 +1039,20 @@ class MainViewModel(
         if (servers.isEmpty()) {
             return
         }
+        startBulkRealPing(
+            groupId = groupId,
+            servers = servers,
+            onlyTcp = onlyTcp,
+            explicitServerGuids = uiState.value.searchQuery.isNotEmpty(),
+        )
+    }
+
+    private fun startBulkRealPing(
+        groupId: String,
+        servers: List<ServersCache>,
+        onlyTcp: Boolean,
+        explicitServerGuids: Boolean,
+    ): String {
         val serverGuids = servers.map { it.guid }
         mutableServerGroupState(groupId).update { current ->
             current.copy(
@@ -973,7 +1070,7 @@ class MainViewModel(
         val message = TestServiceMessage(
             key = AppConfig.MSG_MEASURE_CONFIG_START,
             subscriptionId = groupId,
-            serverGuids = if (uiState.value.searchQuery.isNotEmpty()) serverGuids else emptyList(),
+            serverGuids = if (explicitServerGuids) serverGuids else emptyList(),
             onlyTcp = onlyTcp
         )
         _uiState.update {
@@ -997,6 +1094,35 @@ class MainViewModel(
             }
             sendMsg2TestService(message, request.id)
         }
+        return request.id
+    }
+
+    private fun autoSelectFastestAndConnect() {
+        cancelAllPing()
+        _uiState.update { it.copy(autoPickState = AutoPickState.TESTING) }
+        viewModelScope.launch {
+            val selectedGroup = uiState.value.selectedGroupId
+            val (targetGroupId, targetServers) = withContext(ioDispatcher) {
+                val primary = loadGroup(selectedGroup)
+                if (primary.isNotEmpty()) {
+                    selectedGroup to primary
+                } else {
+                    "" to loadGroup("")
+                }
+            }
+            if (targetServers.isEmpty()) {
+                _uiState.update { it.copy(autoPickState = AutoPickState.NO_WORKING_SERVER) }
+                toastError(R.string.vanadium_simple_auto_none)
+                return@launch
+            }
+            val requestId = startBulkRealPing(
+                groupId = targetGroupId,
+                servers = targetServers,
+                onlyTcp = false,
+                explicitServerGuids = targetGroupId.isEmpty() || uiState.value.searchQuery.isNotEmpty(),
+            )
+            pendingAutoConnectRequestId = requestId
+        }
     }
 
     private fun cancelPendingTestResults() {
@@ -1012,11 +1138,41 @@ class MainViewModel(
     }
 
     private fun onTestsFinished(requestId: String) {
-        if (testRequests.completeBulk(requestId) == null) return
+        val completedBulk = testRequests.completeBulk(requestId) ?: return
+        val shouldAutoConnect = pendingAutoConnectRequestId == requestId
+        if (shouldAutoConnect) {
+            pendingAutoConnectRequestId = null
+        }
         resetTestStatus()
         viewModelScope.launch(ioDispatcher) {
             cacheMutex.withLock { groupDataCache.clear() }
-            reloadAllGroups(_uiState.value.groups.map { it.id })
+            if (shouldAutoConnect) {
+                val reloaded = loadGroup(completedBulk.groupId, forceRefresh = true)
+                updateGroupUi(completedBulk.groupId, reloaded)
+                val otherGroups = _uiState.value.groups.map { it.id }.filter { it != completedBulk.groupId }
+                if (otherGroups.isNotEmpty()) {
+                    reloadAllGroups(otherGroups)
+                }
+                val bestGuid = pickFastestServerGuid(reloaded.map { it.guid to it.testDelayMillis })
+                if (bestGuid != null) {
+                    val bestRemarks = reloaded.firstOrNull { it.guid == bestGuid }?.profile?.remarks.orEmpty()
+                    withContext(Dispatchers.Main.immediate) {
+                        updateSelectedGuid(bestGuid)
+                        _uiState.update { it.copy(autoPickState = AutoPickState.IDLE) }
+                        if (bestRemarks.isNotBlank()) {
+                            toastSuccess(app.getString(R.string.vanadium_simple_auto_switched, bestRemarks))
+                        }
+                        _autoConnectRequests.tryEmit(Unit)
+                    }
+                } else {
+                    withContext(Dispatchers.Main.immediate) {
+                        _uiState.update { it.copy(autoPickState = AutoPickState.NO_WORKING_SERVER) }
+                        toastError(R.string.vanadium_simple_auto_none)
+                    }
+                }
+            } else {
+                reloadAllGroups(_uiState.value.groups.map { it.id })
+            }
         }
     }
 
@@ -1045,10 +1201,14 @@ class MainViewModel(
     // ---------- Running state ----------
     private fun updateRunningState(running: Boolean, clearTestingText: Boolean = true) {
         if (!running || clearTestingText) testRequests.invalidateCurrent()
+        if (!running) {
+            _speedTelemetry.value = SpeedTelemetryState()
+        }
         _uiState.update { state ->
             state.copy(
                 isRunning = running,
                 isTesting = testRequests.isTesting,
+                autoPickState = if (running) AutoPickState.IDLE else state.autoPickState,
                 status = if (!clearTestingText && state.isRunning == running) state.status
                 else if (running) MainStatus.Connected else MainStatus.Disconnected
             )

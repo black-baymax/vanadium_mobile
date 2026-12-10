@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">v2rayNG</string>
-    <string name="app_widget_name">সুইচ</string>
-    <string name="app_tile_name">সুইচ</string>
+    <string name="app_name" translatable="false">Vanadium</string>
+    <string name="app_widget_name">Vanadium</string>
+    <string name="app_tile_name">Vanadium</string>
     <string name="app_tile_first_use">এই ফিচারটি প্রথম ব্যবহার করা হচ্ছে, সার্ভার যোগ করতে অ্যাপটি ব্যবহার করুন</string>
     <string name="navigation_drawer_open">নেভিগেশন ড্রয়ার খোলুন</string>
     <string name="navigation_drawer_close">নেভিগেশন ড্রয়ার বন্ধ করুন</string>
@@ -14,7 +14,7 @@
     <string name="pull_down_to_refresh">রিফ্রেশ করতে নিচে টানুন!</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_service">v2rayNG সার্ভিস</string>
+    <string name="notification_channel_service">Vanadium সার্ভিস</string>
     <string name="notification_channel_subscription_updates">সাবস্ক্রিপশন আপডেট</string>
     <string name="notification_channel_connection_checks">সংযোগ পরীক্ষা</string>
     <string name="notification_action_stop_v2ray">বন্ধ করুন</string>
@@ -598,4 +598,63 @@
     <string name="action_more">আরও</string>
     <string name="action_clear">সাফ করুন</string>
     <string name="connection_connected_tv">সংযুক্ত</string>
+
+    <!-- Vanadium -->
+    <string name="vanadium_appearance_title">চেহারা ও মোড</string>
+    <string name="vanadium_ui_mode_title">ইন্টারফেস মোড</string>
+    <string name="vanadium_ui_mode_standard">স্ট্যান্ডার্ড মোড</string>
+    <string name="vanadium_ui_mode_standard_desc">সম্পূর্ণ সার্ভার তালিকা, ল্যাটেন্সি পরীক্ষা, থিম এবং উন্নত সেটিংস।</string>
+    <string name="vanadium_ui_mode_simple">সহজ মোড</string>
+    <string name="vanadium_ui_mode_simple_desc">বড় বোতাম, সহজ স্ট্যাটাস এবং এক ট্যাপে স্বয়ংক্রিয় সংযোগ।</string>
+    <string name="vanadium_theme_light_title">হালকা প্যালেট</string>
+    <string name="vanadium_theme_dark_title">গাঢ় প্যালেট</string>
+    <string name="vanadium_gradient_wash_title">হালকা গ্রেডিয়েন্ট আভা</string>
+    <string name="vanadium_gradient_wash_summary">সক্রিয় সার্ভার কার্ড ও পটভূমিতে মৃদু রঙের আভা</string>
+    <string name="vanadium_server_view_title">সার্ভার কার্ড লেআউট</string>
+    <string name="vanadium_server_view_summary">সংক্ষিপ্ত তালিকার বদলে প্রশস্ত কার্ড হিসেবে সার্ভার দেখুন</string>
+    <string name="vanadium_simple_allow_qr_title">সহজ মোডে QR স্ক্যানার দেখান</string>
+    <string name="vanadium_simple_allow_sub_title">সহজ মোডে সার্ভার রিফ্রেশ দেখান</string>
+    <string name="vanadium_filter_all">সব</string>
+    <string name="vanadium_filter_fast">দ্রুত</string>
+    <string name="vanadium_filter_active">সক্রিয়</string>
+    <string name="vanadium_filter_untested">অপরীক্ষিত</string>
+    <string name="vanadium_view_cards">কার্ড ভিউ</string>
+    <string name="vanadium_view_list">তালিকা ভিউ</string>
+    <string name="vanadium_timeout">টাইমআউট</string>
+    <string name="vanadium_speed_up">আপ %1$s</string>
+    <string name="vanadium_speed_down">ডাউন %1$s</string>
+    <string name="vanadium_no_servers_title">কোনো সার্ভার নেই</string>
+    <string name="vanadium_no_servers_body">QR কোড স্ক্যান করে বা কনফিগারেশন লিঙ্ক পেস্ট করে সার্ভার যোগ করুন।</string>
+    <string name="vanadium_welcome_title">Vanadium-এ স্বাগতম</string>
+    <string name="vanadium_welcome_subtitle">আপনার সুবিধামতো ইন্টারফেস বেছে নিন। যেকোনো সময় সেটিংস থেকে বদলাতে পারবেন।</string>
+    <string name="vanadium_welcome_continue">চালিয়ে যান</string>
+    <string name="vanadium_simple_status_off">সংযুক্ত নয়</string>
+    <string name="vanadium_simple_status_off_detail">সংযুক্ত হতে প্রস্তুত হলে নিচের বোতামে ট্যাপ করুন।</string>
+    <string name="vanadium_simple_status_on">সংযুক্ত ও সুরক্ষিত</string>
+    <string name="vanadium_simple_status_on_detail">আপনার সংযোগ সক্রিয় আছে এবং স্বাভাবিকভাবে কাজ করছে।</string>
+    <string name="vanadium_simple_status_picking">সবচেয়ে দ্রুত সার্ভার খোঁজা হচ্ছে…</string>
+    <string name="vanadium_simple_status_picking_detail">উপলব্ধ সার্ভার পরীক্ষা করে স্বয়ংক্রিয়ভাবে সংযুক্ত হচ্ছে।</string>
+    <string name="vanadium_simple_status_issue">সংযোগ সমস্যা</string>
+    <string name="vanadium_simple_status_issue_detail">কাজ করা সার্ভারে যেতে «সংযোগ ঠিক করুন» ট্যাপ করুন।</string>
+    <string name="vanadium_simple_tap_connect">সংযুক্ত করতে ট্যাপ করুন</string>
+    <string name="vanadium_simple_tap_disconnect">বিচ্ছিন্ন করতে ট্যাপ করুন</string>
+    <string name="vanadium_simple_location_label">বর্তমান অবস্থান</string>
+    <string name="vanadium_simple_no_location">কোনো সার্ভার নির্বাচিত নয়</string>
+    <string name="vanadium_simple_change_location">অবস্থান পরিবর্তন</string>
+    <string name="vanadium_simple_fix_connection">সংযোগ ঠিক করুন</string>
+    <string name="vanadium_simple_fix_connection_desc">স্বয়ংক্রিয়ভাবে পরীক্ষা করে দ্রুততম সার্ভারে সংযোগ দিন</string>
+    <string name="vanadium_simple_refresh_servers">সার্ভার রিফ্রেশ করুন</string>
+    <string name="vanadium_simple_scan_qr">QR কোড স্ক্যান করুন</string>
+    <string name="vanadium_simple_paste_link">লিঙ্ক পেস্ট করুন</string>
+    <string name="vanadium_simple_switch_standard">স্ট্যান্ডার্ড মোডে যান</string>
+    <string name="vanadium_simple_switch_confirm_title">স্ট্যান্ডার্ড মোডে যাবেন?</string>
+    <string name="vanadium_simple_switch_confirm_body">আপনি সব সার্ভার তথ্য, থিম এবং উন্নত নিয়ন্ত্রণ দেখতে পাবেন। সেটিংস থেকে আবার সহজ মোডে ফিরতে পারবেন।</string>
+    <string name="vanadium_simple_quality_fast">দ্রুত</string>
+    <string name="vanadium_simple_quality_good">ভালো</string>
+    <string name="vanadium_simple_quality_slow">ধীর</string>
+    <string name="vanadium_simple_quality_untested">পরীক্ষিত নয়</string>
+    <string name="vanadium_simple_auto_switched">দ্রুততম সার্ভারে সংযুক্ত: %1$s</string>
+    <string name="vanadium_simple_auto_none">সচল সার্ভার পাওয়া যায়নি। সার্ভার তালিকা রিফ্রেশ করে দেখুন।</string>
+    <string name="vanadium_simple_pick_location_title">অবস্থান বেছে নিন</string>
+    <string name="vanadium_credits_upstream">v2rayNG-এর ওপর নির্মিত, Vanadium নান্দনিকতা ও CUI নকশা নীতিতে</string>
 </resources>

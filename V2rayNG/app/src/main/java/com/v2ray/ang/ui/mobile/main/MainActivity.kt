@@ -9,6 +9,9 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.core.LauncherManager
@@ -28,8 +31,12 @@ import com.v2ray.ang.ui.mobile.SettingsActivity
 import com.v2ray.ang.ui.mobile.SubSettingActivity
 import com.v2ray.ang.ui.mobile.UserAssetActivity
 import com.v2ray.ang.ui.mobile.base.HelperBaseComponentActivity
+import com.v2ray.ang.ui.mobile.compose.ThemeManager
 import com.v2ray.ang.ui.mobile.main.component.MainDestination
 import com.v2ray.ang.ui.mobile.main.component.MainScreen
+import com.v2ray.ang.ui.vanadium.ModeOnboardingScreen
+import com.v2ray.ang.ui.vanadium.VanadiumUiMode
+import com.v2ray.ang.ui.vanadium.simple.SimpleMainScreen
 import com.v2ray.ang.ui.mobile.server.ProfileEditorResult
 import com.v2ray.ang.ui.mobile.server.ServerCustomConfigActivity
 import com.v2ray.ang.ui.mobile.server.ServerGroupActivity
@@ -109,6 +116,11 @@ open class MainActivity : HelperBaseComponentActivity() {
     @Composable
     override fun ScreenContent() {
         BackHandler { moveTaskToBack(false) }
+        LaunchedEffect(mainViewModel) {
+            mainViewModel.autoConnectRequests.collect {
+                LauncherManager.restartServiceOrStart(this@MainActivity, ::requestServiceStart)
+            }
+        }
         MainContent(mainViewModel, ::handleMainAction, ::navigateTo)
     }
 
@@ -118,7 +130,20 @@ open class MainActivity : HelperBaseComponentActivity() {
         onAction: (MainAction) -> Unit,
         onNavigate: (MainDestination) -> Unit
     ) {
-        MainScreen(mainViewModel, onAction, onNavigate)
+        val onboardingDone by ThemeManager.onboardingDone.collectAsState()
+        val uiMode by ThemeManager.uiMode.collectAsState()
+        when {
+            !onboardingDone -> ModeOnboardingScreen(
+                isTv = false,
+                onComplete = ThemeManager::markOnboardingDone,
+            )
+            uiMode == VanadiumUiMode.SIMPLE -> SimpleMainScreen(
+                mainViewModel = mainViewModel,
+                onAction = onAction,
+                onNavigate = onNavigate,
+            )
+            else -> MainScreen(mainViewModel, onAction, onNavigate)
+        }
     }
 
     private fun handleMainAction(action: MainAction) {

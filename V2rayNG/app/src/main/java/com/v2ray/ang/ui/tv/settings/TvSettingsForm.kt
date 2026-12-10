@@ -3,6 +3,7 @@ package com.v2ray.ang.ui.tv.settings
 import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -20,6 +21,8 @@ import com.v2ray.ang.handler.MmkvManager.rememberMmkvString
 import com.v2ray.ang.handler.SettingsChangeManager
 import com.v2ray.ang.root.RootManager
 import com.v2ray.ang.ui.mobile.compose.ThemeManager
+import com.v2ray.ang.ui.vanadium.VanadiumThemeId
+import com.v2ray.ang.ui.vanadium.VanadiumUiMode
 import com.v2ray.ang.vm.SettingsViewModel
 
 @Composable
@@ -29,6 +32,7 @@ internal fun TvSettingsRows.TvSettingsForm(
     onModeHelpClicked: () -> Unit,
     onSystemVpnSettingsClicked: () -> Unit
 ) {
+    var appearanceExpanded by rememberSaveable { mutableStateOf(true) }
     var uiSettingsExpanded by rememberSaveable { mutableStateOf(true) }
     var vpnSettingsExpanded by rememberSaveable { mutableStateOf(true) }
     var coreSettingsExpanded by rememberSaveable { mutableStateOf(true) }
@@ -87,7 +91,13 @@ internal fun TvSettingsRows.TvSettingsForm(
         )
     }
     var uiModeNight by rememberMmkvString(AppConfig.PREF_UI_MODE_NIGHT, "0")
-    var dynamicColor by rememberMmkvBool(AppConfig.PREF_DYNAMIC_COLOR, true)
+    var dynamicColor by rememberMmkvBool(AppConfig.PREF_DYNAMIC_COLOR, false)
+
+    val vanadiumUiMode by ThemeManager.uiMode.collectAsState()
+    val lightThemeId by ThemeManager.lightThemeId.collectAsState()
+    val darkThemeId by ThemeManager.darkThemeId.collectAsState()
+    val gradientWash by ThemeManager.gradientWashEnabled.collectAsState()
+    val simpleAllowSubRefresh by ThemeManager.simpleAllowSubRefresh.collectAsState()
 
     var ipv6Enabled by rememberMmkvBool(AppConfig.PREF_IPV6_ENABLED, false)
     var preferIpv6 by rememberMmkvBool(AppConfig.PREF_PREFER_IPV6, false)
@@ -125,6 +135,15 @@ internal fun TvSettingsRows.TvSettingsForm(
     val languageValues = stringArrayResource(R.array.language_select_value).toList()
     val uiModeNightEntries = stringArrayResource(R.array.ui_mode_night).toList()
     val uiModeNightValues = stringArrayResource(R.array.ui_mode_night_value).toList()
+    val uiModeEntries = listOf(
+        stringResource(R.string.vanadium_ui_mode_standard),
+        stringResource(R.string.vanadium_ui_mode_simple),
+    )
+    val uiModeValues = listOf(VanadiumUiMode.STANDARD.key, VanadiumUiMode.SIMPLE.key)
+    val lightThemeEntries = VanadiumThemeId.lightPresets.map { stringResource(it.labelRes) }
+    val lightThemeValues = VanadiumThemeId.lightPresets.map { it.key }
+    val darkThemeEntries = VanadiumThemeId.darkPresets.map { stringResource(it.labelRes) }
+    val darkThemeValues = VanadiumThemeId.darkPresets.map { it.key }
     val bypassLanEntries = stringArrayResource(R.array.vpn_bypass_lan).toList()
     val bypassLanValues = stringArrayResource(R.array.vpn_bypass_lan_value).toList()
     val interfaceAddrEntries = stringArrayResource(R.array.vpn_interface_address).toList()
@@ -143,6 +162,51 @@ internal fun TvSettingsRows.TvSettingsForm(
     val observatoryLeastLoadMethodValues = stringArrayResource(R.array.observatory_least_load_method).toList()
     val modeEntries = stringArrayResource(R.array.mode_entries).toList()
     val modeValues = stringArrayResource(R.array.mode_value).toList()
+
+    GroupHeader(
+        title = stringResource(R.string.vanadium_appearance_title),
+        expanded = appearanceExpanded,
+        onExpandedChange = { appearanceExpanded = it }
+    )
+    if (appearanceExpanded) {
+        ListRow(
+            titleRes = R.string.vanadium_ui_mode_title,
+            entries = uiModeEntries,
+            values = uiModeValues,
+            selectedValue = vanadiumUiMode.key,
+            onSelected = { key -> ThemeManager.setUiMode(VanadiumUiMode.fromKey(key)) }
+        )
+        ListRow(
+            titleRes = R.string.vanadium_theme_light_title,
+            entries = lightThemeEntries,
+            values = lightThemeValues,
+            selectedValue = lightThemeId.key,
+            onSelected = { key ->
+                ThemeManager.setLightThemeId(VanadiumThemeId.fromKey(key, darkFallback = false))
+            }
+        )
+        ListRow(
+            titleRes = R.string.vanadium_theme_dark_title,
+            entries = darkThemeEntries,
+            values = darkThemeValues,
+            selectedValue = darkThemeId.key,
+            onSelected = { key ->
+                ThemeManager.setDarkThemeId(VanadiumThemeId.fromKey(key, darkFallback = true))
+            }
+        )
+        SwitchRow(
+            title = stringResource(R.string.vanadium_gradient_wash_title),
+            summary = stringResource(R.string.vanadium_gradient_wash_summary),
+            checked = gradientWash,
+            onCheckedChange = ThemeManager::setGradientWashEnabled
+        )
+        SwitchRow(
+            title = stringResource(R.string.vanadium_simple_allow_sub_title),
+            summary = null,
+            checked = simpleAllowSubRefresh,
+            onCheckedChange = ThemeManager::setSimpleAllowSubRefresh
+        )
+    }
 
     GroupHeader(
         title = stringResource(R.string.title_ui_settings),

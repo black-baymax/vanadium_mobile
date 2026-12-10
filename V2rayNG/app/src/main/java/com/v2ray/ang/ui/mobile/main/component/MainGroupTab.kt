@@ -72,18 +72,17 @@ fun GroupTabBar(
     modifier: Modifier = Modifier
 ) {
     val selectedIndex = selectedTabIndex.coerceIn(0, groups.lastIndex)
-    val colors = MaterialTheme.colorScheme
-    // The plain surface color equals the screen background in dark mode, so the bar needs its own tone there.
-    val dark = colors.surface.luminance() < 0.5f
+    val vanadiumColors = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current
+    val tokens = com.v2ray.ang.ui.vanadium.LocalVanadiumTokens.current
 
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 6.dp),
-        shape = CircleShape,
-        color = if (dark) colors.surfaceContainerHigh else colors.surface,
-        border = BorderStroke(0.5.dp, colors.outlineVariant.copy(alpha = if (dark) 0.6f else 0.35f)),
-        shadowElevation = 3.dp
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(tokens.radiusLg),
+        color = vanadiumColors.surface,
+        border = BorderStroke(1.dp, vanadiumColors.border),
+        shadowElevation = 0.dp
     ) {
         BoxWithConstraints {
             val barPaddingPx = with(LocalDensity.current) { TAB_BAR_PADDING.roundToPx() }
@@ -168,10 +167,12 @@ private fun GroupTabItem(
     val servers by serverFlow.collectAsStateWithLifecycle()
     // The default group (empty id) never showed a count.
     val count = if (group.id.isEmpty()) 0 else servers.size
-    val colors = MaterialTheme.colorScheme
+    val vanadiumColors = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current
+    val tokens = com.v2ray.ang.ui.vanadium.LocalVanadiumTokens.current
     val bringIntoView = remember { BringIntoViewRequester() }
     var size by remember { mutableStateOf(IntSize.Zero) }
     val marginPx = with(LocalDensity.current) { SELECTED_TAB_MARGIN.toPx() }
+    val pillShape = androidx.compose.foundation.shape.RoundedCornerShape(tokens.radiusMd)
 
     // Bring the tab in with some room around it so the pill never ends up flush against the bar's
     // rounded edge; at the first and last tab the scroll stops at the bar's own inner padding.
@@ -188,8 +189,8 @@ private fun GroupTabItem(
         modifier = Modifier
             .bringIntoViewRequester(bringIntoView)
             .onSizeChanged { size = it }
-            .clip(CircleShape)
-            .background(if (selected) colors.primary.copy(alpha = 0.12f) else Color.Transparent)
+            .clip(pillShape)
+            .background(if (selected) vanadiumColors.accentSubtle else Color.Transparent)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = 12.dp),
         horizontalArrangement = Arrangement.Center,
@@ -197,28 +198,80 @@ private fun GroupTabItem(
     ) {
         Text(
             text = group.remarks,
-            style = MaterialTheme.typography.bodySmall,
+            style = com.v2ray.ang.ui.vanadium.VanadiumTypography.labelLarge,
             fontWeight = FontWeight.Medium,
-            color = if (selected) colors.primary else colors.onSurfaceVariant,
+            color = if (selected) vanadiumColors.accent else vanadiumColors.textSec,
             maxLines = 1,
             softWrap = false,
             overflow = TextOverflow.Ellipsis
         )
         if (count > 0) {
-            Spacer(Modifier.width(3.dp))
+            Spacer(Modifier.width(5.dp))
             Box(
                 modifier = Modifier
-                    .defaultMinSize(minWidth = 16.dp, minHeight = 16.dp)
+                    .defaultMinSize(minWidth = 18.dp, minHeight = 16.dp)
                     .clip(CircleShape)
-                    .background(if (selected) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.55f))
-                    .padding(horizontal = 4.dp),
+                    .background(if (selected) vanadiumColors.accent else vanadiumColors.surfaceMuted)
+                    .padding(horizontal = 5.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = count.toString(),
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp),
-                    color = if (selected) colors.onPrimary else colors.surface,
+                    style = com.v2ray.ang.ui.vanadium.VanadiumMonoStyle.copy(fontSize = 10.sp, lineHeight = 12.sp),
+                    color = if (selected) vanadiumColors.accentFg else vanadiumColors.textSec,
                     maxLines = 1
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun ServerStatusFilterBar(
+    selected: com.v2ray.ang.ui.mobile.main.ServerStatusFilter,
+    onSelect: (com.v2ray.ang.ui.mobile.main.ServerStatusFilter) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current
+    val tokens = com.v2ray.ang.ui.vanadium.LocalVanadiumTokens.current
+    val items = listOf(
+        com.v2ray.ang.ui.mobile.main.ServerStatusFilter.ALL to com.v2ray.ang.R.string.vanadium_filter_all,
+        com.v2ray.ang.ui.mobile.main.ServerStatusFilter.FAST to com.v2ray.ang.R.string.vanadium_filter_fast,
+        com.v2ray.ang.ui.mobile.main.ServerStatusFilter.ACTIVE to com.v2ray.ang.R.string.vanadium_filter_active,
+        com.v2ray.ang.ui.mobile.main.ServerStatusFilter.UNTESTED to com.v2ray.ang.R.string.vanadium_filter_untested,
+    )
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 12.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        items.forEach { (filter, labelRes) ->
+            val isSelected = selected == filter
+            val shape = androidx.compose.foundation.shape.RoundedCornerShape(tokens.radiusSm)
+            Surface(
+                shape = shape,
+                color = if (isSelected) colors.accentSubtle else colors.surface,
+                border = BorderStroke(
+                    width = 1.dp,
+                    color = if (isSelected) colors.accent else colors.border,
+                ),
+                modifier = Modifier
+                    .clip(shape)
+                    .selectable(
+                        selected = isSelected,
+                        role = Role.Tab,
+                        onClick = { onSelect(filter) },
+                    ),
+            ) {
+                Text(
+                    text = androidx.compose.ui.res.stringResource(labelRes),
+                    style = com.v2ray.ang.ui.vanadium.VanadiumTypography.labelMedium,
+                    color = if (isSelected) colors.accent else colors.textSec,
+                    maxLines = 1,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                 )
             }
         }

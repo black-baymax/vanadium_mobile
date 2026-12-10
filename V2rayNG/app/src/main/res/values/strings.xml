@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">v2rayNG</string>
-    <string name="app_widget_name">Switch</string>
-    <string name="app_tile_name">Switch</string>
+    <string name="app_name" translatable="false">Vanadium</string>
+    <string name="app_widget_name">Vanadium</string>
+    <string name="app_tile_name">Vanadium</string>
     <string name="app_tile_first_use">Add a profile in the app before using this feature.</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
@@ -14,7 +14,7 @@
     <string name="pull_down_to_refresh">Please pull down to refresh!</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_service">v2rayNG service</string>
+    <string name="notification_channel_service">Vanadium service</string>
     <string name="notification_channel_subscription_updates">Subscription updates</string>
     <string name="notification_channel_connection_checks">Connection checks</string>
     <string name="notification_action_stop_v2ray">Stop</string>
@@ -599,4 +599,70 @@
     <string name="action_more">More</string>
     <string name="action_clear">Clear</string>
     <string name="connection_connected_tv">Connected</string>
+
+    <!-- Vanadium -->
+    <string name="vanadium_theme_flux_clean" translatable="false">Flux Clean</string>
+    <string name="vanadium_theme_flux_clean_dark" translatable="false">Flux Clean Dark</string>
+    <string name="vanadium_theme_cream_ember" translatable="false">Cream &amp; Ember</string>
+    <string name="vanadium_theme_mist_emerald" translatable="false">Mist &amp; Emerald</string>
+    <string name="vanadium_theme_obsidian_emerald" translatable="false">Obsidian Emerald</string>
+    <string name="vanadium_theme_carbon_amber" translatable="false">Carbon &amp; Amber</string>
+    <string name="vanadium_theme_midnight_violet" translatable="false">Midnight Violet</string>
+    <string name="vanadium_appearance_title">Appearance &amp; Mode</string>
+    <string name="vanadium_ui_mode_title">Interface mode</string>
+    <string name="vanadium_ui_mode_standard">Standard mode</string>
+    <string name="vanadium_ui_mode_standard_desc">Full server list, latency testing, themes, and advanced controls.</string>
+    <string name="vanadium_ui_mode_simple">Simple mode</string>
+    <string name="vanadium_ui_mode_simple_desc">Large buttons, plain-language status, and one-tap automatic connection.</string>
+    <string name="vanadium_theme_light_title">Light palette</string>
+    <string name="vanadium_theme_dark_title">Dark palette</string>
+    <string name="vanadium_gradient_wash_title">Ambient gradient wash</string>
+    <string name="vanadium_gradient_wash_summary">Subtle tinted glow on active server cards and backdrop</string>
+    <string name="vanadium_server_view_title">Server card layout</string>
+    <string name="vanadium_server_view_summary">Show servers as spacious cards instead of a compact list</string>
+    <string name="vanadium_simple_allow_qr_title">Show QR scanner in Simple mode</string>
+    <string name="vanadium_simple_allow_sub_title">Show server refresh in Simple mode</string>
+    <string name="vanadium_filter_all">All</string>
+    <string name="vanadium_filter_fast">Fast</string>
+    <string name="vanadium_filter_active">Active</string>
+    <string name="vanadium_filter_untested">Untested</string>
+    <string name="vanadium_view_cards">Card view</string>
+    <string name="vanadium_view_list">List view</string>
+    <string name="vanadium_timeout">Timeout</string>
+    <string name="vanadium_speed_up">Up %1$s</string>
+    <string name="vanadium_speed_down">Down %1$s</string>
+    <string name="vanadium_no_servers_title">No servers configured</string>
+    <string name="vanadium_no_servers_body">Add a server by scanning a QR code or pasting a configuration link.</string>
+    <string name="vanadium_welcome_title">Welcome to Vanadium</string>
+    <string name="vanadium_welcome_subtitle">Choose the layout that fits you best. You can switch anytime in Settings.</string>
+    <string name="vanadium_welcome_continue">Continue</string>
+    <string name="vanadium_simple_status_off">Not Connected</string>
+    <string name="vanadium_simple_status_off_detail">Tap the button below when you are ready to connect.</string>
+    <string name="vanadium_simple_status_on">Connected &amp; Protected</string>
+    <string name="vanadium_simple_status_on_detail">Your connection is active and working normally.</string>
+    <string name="vanadium_simple_status_picking">Finding the fastest server…</string>
+    <string name="vanadium_simple_status_picking_detail">Testing available servers and connecting automatically.</string>
+    <string name="vanadium_simple_status_issue">Connection issue</string>
+    <string name="vanadium_simple_status_issue_detail">Tap Fix Connection to switch to a working server.</string>
+    <string name="vanadium_simple_tap_connect">Tap to Connect</string>
+    <string name="vanadium_simple_tap_disconnect">Tap to Disconnect</string>
+    <string name="vanadium_simple_location_label">Current location</string>
+    <string name="vanadium_simple_no_location">No server selected</string>
+    <string name="vanadium_simple_change_location">Change location</string>
+    <string name="vanadium_simple_fix_connection">Fix Connection</string>
+    <string name="vanadium_simple_fix_connection_desc">Automatically test and connect to the fastest server</string>
+    <string name="vanadium_simple_refresh_servers">Refresh servers</string>
+    <string name="vanadium_simple_scan_qr">Scan QR code</string>
+    <string name="vanadium_simple_paste_link">Paste link</string>
+    <string name="vanadium_simple_switch_standard">Switch to Standard Mode</string>
+    <string name="vanadium_simple_switch_confirm_title">Switch to Standard Mode?</string>
+    <string name="vanadium_simple_switch_confirm_body">You will see all server details, themes, and advanced controls. You can switch back to Simple Mode anytime in Settings.</string>
+    <string name="vanadium_simple_quality_fast">Fast</string>
+    <string name="vanadium_simple_quality_good">Good</string>
+    <string name="vanadium_simple_quality_slow">Slow</string>
+    <string name="vanadium_simple_quality_untested">Not tested</string>
+    <string name="vanadium_simple_auto_switched">Connected to fastest server: %1$s</string>
+    <string name="vanadium_simple_auto_none">No working servers found. Try refreshing your server list.</string>
+    <string name="vanadium_simple_pick_location_title">Choose a location</string>
+    <string name="vanadium_credits_upstream">Built on v2rayNG, Vanadium desktop aesthetics, and CUI design principles</string>
 </resources>

@@ -94,7 +94,8 @@ private fun TvGroupTabItem(
     val text = if (group.id.isEmpty()) stringResource(R.string.filter_config_all)
     else "${group.remarks} (${count})"
 
-    val indicatorColor = if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outlineVariant
+    val colors = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current
+    val indicatorColor = if (selected) colors.accent else colors.borderSubtle
     Box(Modifier
         .widthIn(min = 56.dp)
         .drawWithContent {
@@ -108,7 +109,16 @@ private fun TvGroupTabItem(
             selected = selected,
             onClick = onClick,
             modifier = modifier.heightIn(min = 48.dp),
-            text = { Text(text, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) }
+            text = {
+                Text(
+                    text = text,
+                    style = com.v2ray.ang.ui.vanadium.VanadiumTypography.labelLarge,
+                    color = if (selected) colors.accent else colors.textSec,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         )
     }
 }

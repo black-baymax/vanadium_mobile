@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">v2rayNG</string>
-    <string name="app_widget_name">تعویض</string>
-    <string name="app_tile_name">تعویض</string>
+    <string name="app_name" translatable="false">Vanadium</string>
+    <string name="app_widget_name">Vanadium</string>
+    <string name="app_tile_name">Vanadium</string>
     <string name="app_tile_first_use">برای اولین استفاده از این قابلیت، لطفاً ابتدا از داخل برنامه یک سرور اضافه کنید</string>
     <string name="navigation_drawer_open">باز کردن منو کشویی</string>
     <string name="navigation_drawer_close">بستن منو کشویی</string>
@@ -14,7 +14,7 @@
     <string name="pull_down_to_refresh">برای بروزرسانی، صفحه را به پایین بکشید!</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_service">سرویس v2rayNG</string>
+    <string name="notification_channel_service">سرویس Vanadium</string>
     <string name="notification_channel_subscription_updates">به‌روزرسانی اشتراک‌ها</string>
     <string name="notification_channel_connection_checks">بررسی اتصال</string>
     <string name="notification_action_stop_v2ray">توقف</string>
@@ -598,4 +598,63 @@
     <string name="action_more">بیشتر</string>
     <string name="action_clear">پاک کردن</string>
     <string name="connection_connected_tv">متصل است</string>
+
+    <!-- Vanadium -->
+    <string name="vanadium_appearance_title">ظاهر و حالت نمایش</string>
+    <string name="vanadium_ui_mode_title">حالت رابط کاربری</string>
+    <string name="vanadium_ui_mode_standard">حالت استاندارد</string>
+    <string name="vanadium_ui_mode_standard_desc">فهرست کامل سرورها، تست تاخیر، پوسته‌ها و تنظیمات پیشرفته.</string>
+    <string name="vanadium_ui_mode_simple">حالت ساده</string>
+    <string name="vanadium_ui_mode_simple_desc">دکمه‌های بزرگ، وضعیت قابل فهم و اتصال خودکار با یک لمس.</string>
+    <string name="vanadium_theme_light_title">پوسته روشن</string>
+    <string name="vanadium_theme_dark_title">پوسته تیره</string>
+    <string name="vanadium_gradient_wash_title">درخشش پس‌زمینه</string>
+    <string name="vanadium_gradient_wash_summary">هاله ملایم روی کارت سرور فعال و پس‌زمینه</string>
+    <string name="vanadium_server_view_title">نمای کارتی سرورها</string>
+    <string name="vanadium_server_view_summary">نمایش سرورها در کارت‌های جادار به‌جای فهرست فشرده</string>
+    <string name="vanadium_simple_allow_qr_title">نمایش اسکنر QR در حالت ساده</string>
+    <string name="vanadium_simple_allow_sub_title">نمایش به‌روزرسانی سرورها در حالت ساده</string>
+    <string name="vanadium_filter_all">همه</string>
+    <string name="vanadium_filter_fast">سریع</string>
+    <string name="vanadium_filter_active">فعال</string>
+    <string name="vanadium_filter_untested">آزمایش‌نشده</string>
+    <string name="vanadium_view_cards">نمای کارتی</string>
+    <string name="vanadium_view_list">نمای فهرستی</string>
+    <string name="vanadium_timeout">وقفه</string>
+    <string name="vanadium_speed_up">ارسال %1$s</string>
+    <string name="vanadium_speed_down">دریافت %1$s</string>
+    <string name="vanadium_no_servers_title">هیچ سروری تنظیم نشده است</string>
+    <string name="vanadium_no_servers_body">با اسکن کد QR یا چسباندن پیوند، یک سرور اضافه کنید.</string>
+    <string name="vanadium_welcome_title">به Vanadium خوش آمدید</string>
+    <string name="vanadium_welcome_subtitle">نمای مناسب خود را انتخاب کنید. هر زمان می‌توانید در تنظیمات تغییر دهید.</string>
+    <string name="vanadium_welcome_continue">ادامه</string>
+    <string name="vanadium_simple_status_off">متصل نیست</string>
+    <string name="vanadium_simple_status_off_detail">هر زمان آماده بودید دکمه زیر را لمس کنید.</string>
+    <string name="vanadium_simple_status_on">متصل و ایمن</string>
+    <string name="vanadium_simple_status_on_detail">اتصال شما برقرار است و به درستی کار می‌کند.</string>
+    <string name="vanadium_simple_status_picking">در حال یافتن سریع‌ترین سرور…</string>
+    <string name="vanadium_simple_status_picking_detail">آزمایش سرورهای موجود و اتصال خودکار.</string>
+    <string name="vanadium_simple_status_issue">مشکل در اتصال</string>
+    <string name="vanadium_simple_status_issue_detail">برای اتصال به سرور سالم، «رفع مشکل اتصال» را بزنید.</string>
+    <string name="vanadium_simple_tap_connect">برای اتصال لمس کنید</string>
+    <string name="vanadium_simple_tap_disconnect">برای قطع لمس کنید</string>
+    <string name="vanadium_simple_location_label">سرور فعلی</string>
+    <string name="vanadium_simple_no_location">سروری انتخاب نشده</string>
+    <string name="vanadium_simple_change_location">تغییر سرور</string>
+    <string name="vanadium_simple_fix_connection">رفع مشکل اتصال</string>
+    <string name="vanadium_simple_fix_connection_desc">تست خودکار و اتصال به سریع‌ترین سرور</string>
+    <string name="vanadium_simple_refresh_servers">به‌روزرسانی سرورها</string>
+    <string name="vanadium_simple_scan_qr">اسکن کد QR</string>
+    <string name="vanadium_simple_paste_link">چسباندن پیوند</string>
+    <string name="vanadium_simple_switch_standard">تغییر به حالت استاندارد</string>
+    <string name="vanadium_simple_switch_confirm_title">تغییر به حالت استاندارد؟</string>
+    <string name="vanadium_simple_switch_confirm_body">جزئیات سرورها، پوسته‌ها و تنظیمات پیشرفته نمایش داده می‌شوند. هر زمان می‌توانید از تنظیمات بازگردید.</string>
+    <string name="vanadium_simple_quality_fast">سریع</string>
+    <string name="vanadium_simple_quality_good">خوب</string>
+    <string name="vanadium_simple_quality_slow">کند</string>
+    <string name="vanadium_simple_quality_untested">آزمایش‌نشده</string>
+    <string name="vanadium_simple_auto_switched">متصل به سریع‌ترین سرور: %1$s</string>
+    <string name="vanadium_simple_auto_none">سرور فعالی پیدا نشد. فهرست را به‌روزرسانی کنید.</string>
+    <string name="vanadium_simple_pick_location_title">انتخاب سرور</string>
+    <string name="vanadium_credits_upstream">ساخته‌شده بر پایه v2rayNG با طراحی Vanadium و اصول CUI</string>
 </resources>

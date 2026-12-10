@@ -1,17 +1,20 @@
 package com.v2ray.ang.ui.mobile.main.component
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +30,10 @@ import com.v2ray.ang.R
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
 import com.v2ray.ang.ui.mobile.main.MainAction
+import com.v2ray.ang.ui.vanadium.LocalVanadiumColors
+import com.v2ray.ang.ui.vanadium.ServerViewMode
+import com.v2ray.ang.ui.vanadium.VanadiumBrandMark
+import com.v2ray.ang.ui.vanadium.VanadiumTypography
 
 @Composable
 fun MainTopBar(
@@ -38,18 +45,22 @@ fun MainTopBar(
     onSearchToggle: (Boolean) -> Unit,
     onMenuClick: () -> Unit,
     onAction: (MainAction) -> Unit,
-    onMoreMenuAction: (MainMoreMenuAction) -> Unit
+    onMoreMenuAction: (MainMoreMenuAction) -> Unit,
+    serverViewMode: ServerViewMode = ServerViewMode.CARDS,
+    onToggleServerViewMode: () -> Unit = {},
 ) {
     var showImportMenu by remember { mutableStateOf(false) }
     var showMenu by remember { mutableStateOf(false) }
     val importMenuScrollState = rememberScrollState()
     val moreMenuScrollState = rememberScrollState()
+    val colors = LocalVanadiumColors.current
+
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val navBarHeight = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val maxMenuHeight = LocalConfiguration.current.screenHeightDp.dp - statusBarHeight - navBarHeight - 20.dp
 
     AppTopBar(
-        title = stringResource(R.string.title_server),
+        title = stringResource(R.string.app_name),
         onBackClick = {},
         isLoading = isLoading,
         isSearchActive = showSearch,
@@ -60,53 +71,100 @@ fun MainTopBar(
         navigationIcon = {
             if (showSearch) {
                 IconButton(onClick = onSearchClose) {
-                    Icon(painterResource(R.drawable.ic_arrow_back_24dp), contentDescription = stringResource(R.string.acc_back))
+                    Icon(
+                        painterResource(R.drawable.ic_arrow_back_24dp),
+                        contentDescription = stringResource(R.string.acc_back),
+                    )
                 }
             } else {
                 IconButton(onClick = onMenuClick) {
-                    Icon(painterResource(R.drawable.ic_menu_24dp), contentDescription = stringResource(R.string.acc_open_menu))
+                    Icon(
+                        painterResource(R.drawable.ic_menu_24dp),
+                        contentDescription = stringResource(R.string.acc_open_menu),
+                    )
                 }
+            }
+        },
+        titleContent = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                VanadiumBrandMark(size = 24.dp)
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = VanadiumTypography.titleLarge,
+                    color = colors.fg,
+                )
             }
         },
         actions = {
             if (!showSearch) {
                 IconButton(onClick = { onSearchToggle(true) }) {
-                    Icon(painterResource(R.drawable.ic_search_24dp), contentDescription = stringResource(R.string.acc_search))
+                    Icon(
+                        painterResource(R.drawable.ic_search_24dp),
+                        contentDescription = stringResource(R.string.acc_search),
+                    )
                 }
+            }
+            IconButton(onClick = onToggleServerViewMode) {
+                Icon(
+                    painter = painterResource(
+                        if (serverViewMode == ServerViewMode.CARDS) {
+                            R.drawable.ic_lucide_list
+                        } else {
+                            R.drawable.ic_lucide_layout_grid
+                        },
+                    ),
+                    contentDescription = stringResource(
+                        if (serverViewMode == ServerViewMode.CARDS) {
+                            R.string.vanadium_view_list
+                        } else {
+                            R.string.vanadium_view_cards
+                        },
+                    ),
+                    modifier = Modifier.size(22.dp),
+                )
             }
             Box(modifier = Modifier.wrapContentSize(Alignment.TopEnd)) {
                 IconButton(onClick = { showImportMenu = true }) {
-                    Icon(painterResource(R.drawable.ic_add_24dp), contentDescription = stringResource(R.string.acc_add))
+                    Icon(
+                        painterResource(R.drawable.ic_add_24dp),
+                        contentDescription = stringResource(R.string.acc_add),
+                    )
                 }
                 DropdownMenu(
                     expanded = showImportMenu,
                     onDismissRequest = { showImportMenu = false },
                     scrollState = importMenuScrollState,
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = colors.surfaceRaised,
                     modifier = Modifier
                         .heightIn(max = maxMenuHeight)
-                        .verticalScrollbar(importMenuScrollState)
+                        .verticalScrollbar(importMenuScrollState),
                 ) {
                     ImportMenuContent(
                         onAction = { action ->
                             showImportMenu = false
                             onAction(action)
-                        }
+                        },
                     )
                 }
             }
             Box(modifier = Modifier.wrapContentSize(Alignment.TopEnd)) {
                 IconButton(onClick = { showMenu = true }) {
-                    Icon(painterResource(R.drawable.ic_more_vert_24dp), contentDescription = stringResource(R.string.acc_more))
+                    Icon(
+                        painterResource(R.drawable.ic_more_vert_24dp),
+                        contentDescription = stringResource(R.string.acc_more),
+                    )
                 }
                 DropdownMenu(
                     expanded = showMenu,
                     onDismissRequest = { showMenu = false },
                     scrollState = moreMenuScrollState,
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = colors.surfaceRaised,
                     modifier = Modifier
                         .heightIn(max = maxMenuHeight)
-                        .verticalScrollbar(moreMenuScrollState)
+                        .verticalScrollbar(moreMenuScrollState),
                 ) {
                     MoreMenuContent { action ->
                         showMenu = false
@@ -114,6 +172,6 @@ fun MainTopBar(
                     }
                 }
             }
-        }
+        },
     )
 }

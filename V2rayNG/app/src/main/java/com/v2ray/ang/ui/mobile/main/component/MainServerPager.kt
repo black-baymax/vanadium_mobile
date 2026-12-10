@@ -1,5 +1,6 @@
 package com.v2ray.ang.ui.mobile.main.component
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,11 +27,15 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.PagerState
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,8 +47,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -56,14 +61,24 @@ import com.v2ray.ang.extension.isComplexType
 import com.v2ray.ang.extension.moveItem
 import com.v2ray.ang.extension.nullIfBlank
 import com.v2ray.ang.handler.AngConfigManager
-import com.v2ray.ang.ui.mobile.compose.ItemDivider
 import com.v2ray.ang.ui.mobile.compose.ReorderableGridItem
 import com.v2ray.ang.ui.mobile.compose.ReorderableListItem
-import com.v2ray.ang.ui.mobile.compose.colorConfigType
-import com.v2ray.ang.ui.mobile.compose.colorPing
-import com.v2ray.ang.ui.mobile.compose.colorPingRed
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
 import com.v2ray.ang.ui.mobile.main.MainAction
+import com.v2ray.ang.ui.mobile.main.ServerStatusFilter
+import com.v2ray.ang.ui.vanadium.CountryBadge
+import com.v2ray.ang.ui.vanadium.LatencyBadge
+import com.v2ray.ang.ui.vanadium.LocalVanadiumColors
+import com.v2ray.ang.ui.vanadium.LocalVanadiumTokens
+import com.v2ray.ang.ui.vanadium.ProtocolBadge
+import com.v2ray.ang.ui.vanadium.ServerViewMode
+import com.v2ray.ang.ui.vanadium.VanadiumBrandMark
+import com.v2ray.ang.ui.vanadium.VanadiumCard
+import com.v2ray.ang.ui.vanadium.VanadiumHairlineDivider
+import com.v2ray.ang.ui.vanadium.VanadiumMonoStyle
+import com.v2ray.ang.ui.vanadium.VanadiumTypography
+import com.v2ray.ang.ui.vanadium.extractCountryBadge
+import com.v2ray.ang.ui.vanadium.protocolShortTag
 import com.v2ray.ang.vm.MainViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyGridState
@@ -78,7 +93,21 @@ internal data class ServerRowUiModel(
     val typeDescription: String,
     val testDelayMillis: Long,
     val subscriptionBadge: String,
+    val countryCode: String? = null,
+    val countryColorArgb: Long = 0L,
+    val protocolTag: String = "",
 )
+
+internal fun filterServerRows(
+    rows: List<ServerRowUiModel>,
+    filter: ServerStatusFilter,
+    selectedGuid: String?,
+): List<ServerRowUiModel> = when (filter) {
+    ServerStatusFilter.ALL -> rows
+    ServerStatusFilter.FAST -> rows.filter { it.testDelayMillis in 1L..250L }
+    ServerStatusFilter.ACTIVE -> rows.filter { it.guid == selectedGuid }
+    ServerStatusFilter.UNTESTED -> rows.filter { it.testDelayMillis == 0L }
+}
 
 internal data class ServerGroupUiState(
     val servers: List<ServersCache> = emptyList(),
@@ -95,7 +124,7 @@ internal data class ServerGroupUiState(
         if (from == to || from < 0 || to < 0) return null
         return ServerGroupUiState(
             servers = servers.toMutableList().apply { moveItem(from, to) },
-            rows = rows.toMutableList().apply { moveItem(from, to) }
+            rows = rows.toMutableList().apply { moveItem(from, to) },
         )
     }
 }
@@ -105,6 +134,7 @@ internal fun buildServerRowUiModel(
     subscriptionRemarks: String,
 ): ServerRowUiModel {
     val profile = server.profile
+    val country = extractCountryBadge(profile.remarks, profile.server)
     return ServerRowUiModel(
         guid = server.guid,
         profile = profile,
@@ -114,6 +144,9 @@ internal fun buildServerRowUiModel(
         typeDescription = serverProtocolDescription(profile),
         testDelayMillis = server.testDelayMillis,
         subscriptionBadge = subscriptionRemarks.firstOrNull()?.toString().orEmpty(),
+        countryCode = country?.code,
+        countryColorArgb = country?.colorArgb ?: 0L,
+        protocolTag = protocolShortTag(profile.configType),
     )
 }
 
@@ -132,15 +165,15 @@ private fun serverProtocolDescription(profile: ProfileItem): String {
                     "$security insecure"
                 } else {
                     security
-                }
+                },
             )
         }
     }
-    return parts.joinToString(" / ")
+    return parts.joinToString(" · ")
 }
 
 @Composable
-fun GroupPagerPage(
+internal fun GroupPagerPage(
     groupId: String,
     mainViewModel: MainViewModel,
     selectedGuid: String?,
@@ -152,7 +185,13 @@ fun GroupPagerPage(
     onShareServer: (String, ProfileItem) -> Unit,
     onMoreServer: (String, ProfileItem) -> Unit,
     onRemoveServer: (String, String) -> Unit,
-    contentPadding: PaddingValues
+    contentPadding: PaddingValues,
+    serverViewMode: ServerViewMode = ServerViewMode.CARDS,
+    isConnected: Boolean = false,
+    gradientWashEnabled: Boolean = true,
+    onImportQr: () -> Unit = {},
+    onImportClipboard: () -> Unit = {},
+    onClearFilter: () -> Unit = {},
 ) {
     val groupStateFlow = remember(groupId) {
         mainViewModel.serverGroupState(groupId)
@@ -176,18 +215,32 @@ fun GroupPagerPage(
         )
     }
 
+    if (groupState.rows.isEmpty()) {
+        EmptyServerPageState(
+            isFiltered = groupState.isFiltered || searchQuery.isNotEmpty(),
+            onImportQr = onImportQr,
+            onImportClipboard = onImportClipboard,
+            onClearFilter = onClearFilter,
+            contentPadding = contentPadding,
+        )
+        return
+    }
+
     ServerListPage(
         rows = groupState.rows,
         selectedGuid = selectedGuid,
         locateTarget = groupLocateTarget,
         canReorder = canReorder,
         doubleColumnDisplay = doubleColumnDisplay,
+        serverViewMode = serverViewMode,
+        isConnected = isConnected,
+        gradientWashEnabled = gradientWashEnabled,
         actions = actions,
         onLocateHandled = { groupLocateTarget?.let { mainViewModel.onAction(MainAction.LocateHandled(it)) } },
         onMoveServer = { from, to ->
             mainViewModel.onAction(MainAction.MoveServer(groupId, from, to))
         },
-        contentPadding = contentPadding
+        contentPadding = contentPadding,
     )
 }
 
@@ -200,16 +253,113 @@ private class ServerRowActions(
 )
 
 @Composable
+private fun EmptyServerPageState(
+    isFiltered: Boolean,
+    onImportQr: () -> Unit,
+    onImportClipboard: () -> Unit,
+    onClearFilter: () -> Unit,
+    contentPadding: PaddingValues,
+) {
+    val colors = LocalVanadiumColors.current
+    val tokens = LocalVanadiumTokens.current
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(
+                start = 20.dp,
+                end = 20.dp,
+                top = 24.dp,
+                bottom = contentPadding.calculateBottomPadding() + 24.dp,
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        VanadiumCard(
+            contentPadding = PaddingValues(22.dp),
+            shape = RoundedCornerShape(tokens.radiusXl),
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                VanadiumBrandMark(size = 44.dp)
+                Text(
+                    text = stringResource(R.string.vanadium_no_servers_title),
+                    style = VanadiumTypography.titleLarge,
+                    color = colors.fg,
+                    textAlign = TextAlign.Center,
+                )
+                if (!isFiltered) {
+                    Text(
+                        text = stringResource(R.string.vanadium_no_servers_body),
+                        style = VanadiumTypography.bodyMedium,
+                        color = colors.textSec,
+                        textAlign = TextAlign.Center,
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Button(
+                            onClick = onImportQr,
+                            shape = RoundedCornerShape(tokens.radiusMd),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = colors.accent,
+                                contentColor = colors.accentFg,
+                            ),
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.vanadium_simple_scan_qr),
+                                style = VanadiumTypography.labelLarge,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        OutlinedButton(
+                            onClick = onImportClipboard,
+                            shape = RoundedCornerShape(tokens.radiusMd),
+                            border = BorderStroke(1.dp, colors.borderStrong),
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.vanadium_simple_paste_link),
+                                style = VanadiumTypography.labelLarge,
+                                color = colors.fg,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                } else {
+                    TextButton(onClick = onClearFilter) {
+                        Text(
+                            text = stringResource(R.string.vanadium_filter_all),
+                            style = VanadiumTypography.labelLarge,
+                            color = colors.accent,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun ServerListPage(
     rows: List<ServerRowUiModel>,
     selectedGuid: String?,
     locateTarget: LocateTarget?,
     canReorder: Boolean,
     doubleColumnDisplay: Boolean,
+    serverViewMode: ServerViewMode,
+    isConnected: Boolean,
+    gradientWashEnabled: Boolean,
     actions: ServerRowActions,
     onLocateHandled: () -> Unit,
     onMoveServer: (String, String) -> Unit,
-    contentPadding: PaddingValues
+    contentPadding: PaddingValues,
 ) {
     fun move(from: Any?, to: Any?) {
         if (from is String && to is String) onMoveServer(from, to)
@@ -217,6 +367,18 @@ private fun ServerListPage(
 
     val listState = rememberLazyListState()
     val gridState = rememberLazyGridState()
+    val cardsMode = serverViewMode == ServerViewMode.CARDS
+    val listPadding = if (cardsMode) {
+        PaddingValues(
+            start = 12.dp,
+            end = 12.dp,
+            top = 6.dp,
+            bottom = contentPadding.calculateBottomPadding() + 8.dp,
+        )
+    } else {
+        contentPadding
+    }
+
     if (doubleColumnDisplay) {
         val reorderableGridState = if (canReorder) {
             rememberReorderableLazyGridState(gridState) { from, to ->
@@ -229,10 +391,12 @@ private fun ServerListPage(
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             state = gridState,
+            verticalArrangement = if (cardsMode) Arrangement.spacedBy(10.dp) else Arrangement.Top,
+            horizontalArrangement = if (cardsMode) Arrangement.spacedBy(10.dp) else Arrangement.Start,
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScrollbar(gridState),
-            contentPadding = contentPadding
+            contentPadding = listPadding,
         ) {
             itemsIndexed(items = rows, key = { _, item -> item.guid }) { _, row ->
                 val content: @Composable () -> Unit = {
@@ -240,17 +404,20 @@ private fun ServerListPage(
                         row = row,
                         isSelected = row.guid == selectedGuid,
                         doubleColumnDisplay = true,
-                        actions = actions
+                        cardsMode = cardsMode,
+                        isConnected = isConnected,
+                        gradientWashEnabled = gradientWashEnabled,
+                        actions = actions,
                     )
                 }
                 if (canReorder && reorderableGridState != null) {
                     ReorderableItem(
                         reorderableGridState,
-                        key = row.guid
+                        key = row.guid,
                     ) { isDragging ->
                         ReorderableGridItem(
                             scope = this,
-                            isDragging = isDragging
+                            isDragging = isDragging,
                         ) { content() }
                     }
                 } else {
@@ -269,41 +436,46 @@ private fun ServerListPage(
 
         LazyColumn(
             state = listState,
+            verticalArrangement = if (cardsMode) Arrangement.spacedBy(10.dp) else Arrangement.Top,
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScrollbar(listState),
-            contentPadding = contentPadding
+            contentPadding = listPadding,
         ) {
             itemsIndexed(items = rows, key = { _, item -> item.guid }) { _, row ->
                 if (canReorder && reorderableState != null) {
                     ReorderableItem(
                         reorderableState,
-                        key = row.guid
+                        key = row.guid,
                     ) { isDragging ->
                         val itemScope = this
-                        // ReorderableItem is a Box, so a bare divider would be drawn over the top of the
-                        // row (including the first one); the Column puts it below the row instead.
                         Column {
                             ReorderableListItem(
                                 scope = itemScope,
-                                isDragging = isDragging
+                                isDragging = isDragging,
                             ) {
                                 ServerItemRow(
                                     row = row,
                                     isSelected = row.guid == selectedGuid,
-                                    actions = actions
+                                    cardsMode = cardsMode,
+                                    isConnected = isConnected,
+                                    gradientWashEnabled = gradientWashEnabled,
+                                    actions = actions,
                                 )
                             }
-                            ItemDivider()
+                            if (!cardsMode) VanadiumHairlineDivider()
                         }
                     }
                 } else {
                     ServerItemRow(
                         row = row,
                         isSelected = row.guid == selectedGuid,
-                        actions = actions
+                        cardsMode = cardsMode,
+                        isConnected = isConnected,
+                        gradientWashEnabled = gradientWashEnabled,
+                        actions = actions,
                     )
-                    ItemDivider()
+                    if (!cardsMode) VanadiumHairlineDivider()
                 }
             }
         }
@@ -321,8 +493,7 @@ private fun LocateTargetEffect(
     LaunchedEffect(target, rows) {
         val index = rows.indexOfFirst { it.guid == target.serverGuid }
         if (index < 0) return@LaunchedEffect
-        val offset = if (index == 0) 0 else -state.layoutInfo.viewportSize.height / 3
-        state.scrollToItem(index, offset)
+        state.animateScrollToItem(index)
         onHandled()
     }
 }
@@ -338,8 +509,7 @@ private fun LocateTargetEffect(
     LaunchedEffect(target, rows) {
         val index = rows.indexOfFirst { it.guid == target.serverGuid }
         if (index < 0) return@LaunchedEffect
-        val offset = if (index == 0) 0 else -state.layoutInfo.viewportSize.height / 3
-        state.scrollToItem(index, offset)
+        state.animateScrollToItem(index)
         onHandled()
     }
 }
@@ -348,14 +518,28 @@ private fun LocateTargetEffect(
 private fun ServerItemRow(
     row: ServerRowUiModel,
     isSelected: Boolean,
-    actions: ServerRowActions
+    cardsMode: Boolean,
+    isConnected: Boolean,
+    gradientWashEnabled: Boolean,
+    actions: ServerRowActions,
 ) {
-    ServerListItem(
-        row = row,
-        isSelected = isSelected,
-        doubleColumnDisplay = false,
-        actions = actions
-    )
+    if (cardsMode) {
+        ServerCardItem(
+            row = row,
+            isSelected = isSelected,
+            doubleColumnDisplay = false,
+            isConnected = isConnected,
+            gradientWashEnabled = gradientWashEnabled,
+            actions = actions,
+        )
+    } else {
+        ServerCompactRowItem(
+            row = row,
+            isSelected = isSelected,
+            doubleColumnDisplay = false,
+            actions = actions,
+        )
+    }
 }
 
 @Composable
@@ -363,144 +547,285 @@ private fun ServerItemColumn(
     row: ServerRowUiModel,
     isSelected: Boolean,
     doubleColumnDisplay: Boolean,
-    actions: ServerRowActions
+    cardsMode: Boolean,
+    isConnected: Boolean,
+    gradientWashEnabled: Boolean,
+    actions: ServerRowActions,
 ) {
-    Column {
-        ServerListItem(
+    if (cardsMode) {
+        ServerCardItem(
             row = row,
             isSelected = isSelected,
             doubleColumnDisplay = doubleColumnDisplay,
-            actions = actions
+            isConnected = isConnected,
+            gradientWashEnabled = gradientWashEnabled,
+            actions = actions,
         )
-        ItemDivider()
+    } else {
+        Column {
+            ServerCompactRowItem(
+                row = row,
+                isSelected = isSelected,
+                doubleColumnDisplay = doubleColumnDisplay,
+                actions = actions,
+            )
+            VanadiumHairlineDivider()
+        }
     }
 }
 
 @Composable
-private fun ServerListItem(
+private fun ServerCardItem(
     row: ServerRowUiModel,
     isSelected: Boolean,
     doubleColumnDisplay: Boolean,
-    actions: ServerRowActions
+    isConnected: Boolean,
+    gradientWashEnabled: Boolean,
+    actions: ServerRowActions,
 ) {
-    val testResult = if (row.testDelayMillis == 0L) {
-        ""
-    } else {
-        stringResource(R.string.server_test_delay_value, row.testDelayMillis)
+    val colors = LocalVanadiumColors.current
+    val selectedStateDescription = if (isSelected) stringResource(R.string.acc_selected_server) else null
+
+    VanadiumCard(
+        selected = isSelected,
+        accentGlow = isSelected && isConnected && gradientWashEnabled,
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+        onClick = { actions.select(row.guid) },
+        modifier = Modifier.semantics {
+            if (selectedStateDescription != null) {
+                stateDescription = selectedStateDescription
+            }
+        },
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            CountryBadge(
+                code = row.countryCode,
+                colorArgb = row.countryColorArgb,
+            )
+            Text(
+                text = row.remarks,
+                modifier = Modifier.weight(1f),
+                style = VanadiumTypography.titleMedium.copy(lineBreak = LineBreak.Paragraph),
+                color = colors.fg,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (doubleColumnDisplay) {
+                IconButton(
+                    onClick = { actions.more(row.guid, row.profile) },
+                    modifier = Modifier.size(34.dp),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_more_vert_24dp),
+                        contentDescription = stringResource(R.string.acc_more),
+                        tint = colors.textSec,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            } else {
+                IconButton(
+                    onClick = { actions.share(row.guid, row.profile) },
+                    modifier = Modifier.size(34.dp),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_share_24dp),
+                        contentDescription = stringResource(R.string.title_configuration_share),
+                        tint = colors.textSec,
+                        modifier = Modifier.size(19.dp),
+                    )
+                }
+                IconButton(
+                    onClick = { actions.edit(row.guid, row.profile) },
+                    modifier = Modifier.size(34.dp),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_edit_24dp),
+                        contentDescription = stringResource(R.string.acc_edit),
+                        tint = colors.textSec,
+                        modifier = Modifier.size(19.dp),
+                    )
+                }
+                IconButton(
+                    onClick = { actions.remove(row.guid, row.remarks) },
+                    modifier = Modifier.size(34.dp),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_delete_24dp),
+                        contentDescription = stringResource(R.string.acc_delete),
+                        tint = colors.textSec,
+                        modifier = Modifier.size(19.dp),
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            if (row.subscriptionBadge.isNotBlank()) {
+                Surface(
+                    shape = RoundedCornerShape(6.dp),
+                    color = colors.accentSubtle,
+                    border = BorderStroke(1.dp, colors.accent.copy(alpha = 0.25f)),
+                ) {
+                    Text(
+                        text = row.subscriptionBadge.uppercase(),
+                        style = VanadiumMonoStyle.copy(fontSize = 10.sp),
+                        color = colors.accent,
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                    )
+                }
+            }
+            if (row.protocolTag.isNotBlank()) {
+                ProtocolBadge(tag = row.protocolTag)
+            }
+            Text(
+                text = row.statistics,
+                modifier = Modifier.weight(1f),
+                style = VanadiumMonoStyle,
+                color = colors.textSec,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            LatencyBadge(
+                delayMillis = row.testDelayMillis,
+                compact = true,
+            )
+        }
     }
+}
+
+@Composable
+private fun ServerCompactRowItem(
+    row: ServerRowUiModel,
+    isSelected: Boolean,
+    doubleColumnDisplay: Boolean,
+    actions: ServerRowActions,
+) {
+    val colors = LocalVanadiumColors.current
     val selectedStateDescription = if (isSelected) {
         stringResource(R.string.acc_selected_server)
     } else {
         null
     }
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
+            .background(if (isSelected) colors.accentSubtle.copy(alpha = 0.5f) else colors.surface)
             .semantics {
                 if (selectedStateDescription != null) {
                     stateDescription = selectedStateDescription
                 }
             }
-            .clickable { actions.select(row.guid) }
+            .clickable { actions.select(row.guid) },
     ) {
         Box(
             Modifier
-                .width(10.dp)
-                .fillMaxHeight()
+                .width(6.dp)
+                .fillMaxHeight(),
         ) {
             if (isSelected) {
-                Row {
-                    Spacer(Modifier.width(6.dp))
-                    Box(
-                        Modifier
-                            .width(4.dp)
-                            .fillMaxHeight()
-                            .padding(vertical = 10.dp)
-                            .background(MaterialTheme.colorScheme.primary)
-                    )
-                }
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .fillMaxHeight()
+                        .padding(vertical = 8.dp)
+                        .clip(RoundedCornerShape(topEnd = 3.dp, bottomEnd = 3.dp))
+                        .background(colors.accent),
+                )
             }
         }
 
         Column(
             Modifier
                 .weight(1f)
-                .padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 8.dp)
+                .padding(start = 10.dp, end = 12.dp, top = 9.dp, bottom = 9.dp),
         ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(row.remarks, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Paragraph), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                CountryBadge(code = row.countryCode, colorArgb = row.countryColorArgb)
+                Text(
+                    text = row.remarks,
+                    modifier = Modifier.weight(1f),
+                    style = VanadiumTypography.bodyLarge.copy(lineBreak = LineBreak.Paragraph),
+                    color = colors.fg,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 if (doubleColumnDisplay) {
-                    IconButton(onClick = { actions.more(row.guid, row.profile) }, Modifier.size(36.dp)) {
+                    IconButton(onClick = { actions.more(row.guid, row.profile) }, Modifier.size(34.dp)) {
                         Icon(
                             painterResource(R.drawable.ic_more_vert_24dp),
                             stringResource(R.string.acc_more),
-                            Modifier.size(24.dp)
+                            tint = colors.textSec,
+                            modifier = Modifier.size(20.dp),
                         )
                     }
                 } else {
-                    IconButton(onClick = { actions.share(row.guid, row.profile) }, Modifier.size(36.dp)) {
+                    IconButton(onClick = { actions.share(row.guid, row.profile) }, Modifier.size(34.dp)) {
                         Icon(
                             painterResource(R.drawable.ic_share_24dp),
                             stringResource(R.string.title_configuration_share),
-                            Modifier.size(24.dp)
+                            tint = colors.textSec,
+                            modifier = Modifier.size(19.dp),
                         )
                     }
-                    IconButton(onClick = { actions.edit(row.guid, row.profile) }, Modifier.size(36.dp)) {
+                    IconButton(onClick = { actions.edit(row.guid, row.profile) }, Modifier.size(34.dp)) {
                         Icon(
                             painterResource(R.drawable.ic_edit_24dp),
                             stringResource(R.string.acc_edit),
-                            Modifier.size(24.dp)
+                            tint = colors.textSec,
+                            modifier = Modifier.size(19.dp),
                         )
                     }
-                    IconButton(onClick = { actions.remove(row.guid, row.remarks) }, Modifier.size(36.dp)) {
+                    IconButton(onClick = { actions.remove(row.guid, row.remarks) }, Modifier.size(34.dp)) {
                         Icon(
                             painterResource(R.drawable.ic_delete_24dp),
                             stringResource(R.string.acc_delete),
-                            Modifier.size(24.dp)
+                            tint = colors.textSec,
+                            modifier = Modifier.size(19.dp),
                         )
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(6.dp))
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Spacer(modifier = Modifier.height(5.dp))
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 if (row.subscriptionBadge.isNotBlank()) {
-                    Box(
-                        Modifier
-                            .size(24.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)), Alignment.Center
-                    ) {
-                        Text(row.subscriptionBadge.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                    }
+                    Text(
+                        text = row.subscriptionBadge.uppercase(),
+                        style = VanadiumMonoStyle.copy(fontSize = 10.sp),
+                        color = colors.accent,
+                    )
+                }
+                if (row.protocolTag.isNotBlank()) {
+                    ProtocolBadge(tag = row.protocolTag)
                 }
                 Text(
-                    row.statistics,
-                    Modifier.weight(1f),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    text = row.statistics,
+                    modifier = Modifier.weight(1f),
+                    style = VanadiumMonoStyle,
+                    color = colors.textSec,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
-            }
-            Spacer(modifier = Modifier.height(6.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(
-                    row.typeDescription,
-                    modifier = Modifier.weight(1f, fill = false),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colorConfigType,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    testResult,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (row.testDelayMillis < 0L) colorPingRed else colorPing,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                LatencyBadge(delayMillis = row.testDelayMillis, compact = true)
             }
         }
     }
@@ -508,7 +833,7 @@ private fun ServerListItem(
 
 internal suspend fun PagerState.navigateToPageOptimized(
     targetPage: Int,
-    animateAdjacentPage: Boolean = true
+    animateAdjacentPage: Boolean = true,
 ) {
     if (pageCount <= 0) return
     val target = targetPage.coerceIn(0, pageCount - 1)

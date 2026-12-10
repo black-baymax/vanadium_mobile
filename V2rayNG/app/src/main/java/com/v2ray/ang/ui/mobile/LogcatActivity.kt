@@ -215,10 +215,18 @@ private fun LogcatItem(log: String, onLongClick: () -> Unit) {
             .combinedClickable(onClick = {}, onLongClick = onLongClick)
             .padding(8.dp)
     ) {
-        Text(text = tag, style = MaterialTheme.typography.bodySmall)
+        Text(
+            text = tag,
+            style = com.v2ray.ang.ui.vanadium.VanadiumMonoStyle,
+            color = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.accent,
+        )
         if (content.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(text = content, style = MaterialTheme.typography.bodySmall)
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = content,
+                style = com.v2ray.ang.ui.vanadium.VanadiumMonoStyle,
+                color = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.fg,
+            )
         }
     }
 }

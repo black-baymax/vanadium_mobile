@@ -69,7 +69,6 @@ import androidx.tv.material3.ModalNavigationDrawer as TvModalNavigationDrawer
 import androidx.tv.material3.Text as TvText
 import androidx.tv.material3.lightColorScheme as tvColorScheme
 
-private val V2rayNgFontFamily = FontFamily(Font(R.font.montserrat_thin))
 private val TvDrawerCollapsedWidth = 72.dp
 private val TvDrawerExpandedWidth = 272.dp
 private const val TV_DRAWER_WIDTH_ANIMATION_DURATION_MILLIS = 100
@@ -84,8 +83,8 @@ internal fun AppBrandTitle(
         text = stringResource(R.string.app_name),
         modifier = modifier,
         style = style.copy(
-            fontFamily = V2rayNgFontFamily,
-            fontWeight = FontWeight.Thin
+            fontFamily = com.v2ray.ang.ui.vanadium.GeistFontFamily,
+            fontWeight = FontWeight.Medium
         ),
         textAlign = textAlign
     )
@@ -123,7 +122,7 @@ private fun NavigationDrawerScope.TvMainDrawerContent(
     onClose: () -> Unit,
     onNavigate: (MainDestination) -> Unit
 ) {
-    val focusRequesters = remember { List(drawerItems.size) { FocusRequester() } }
+    val focusRequesters = remember { List(drawerItems.size + 1) { FocusRequester() } }
     val drawerScrollState = rememberScrollState()
     var focusedIndex by remember { mutableIntStateOf(0) }
 
@@ -148,7 +147,7 @@ private fun NavigationDrawerScope.TvMainDrawerContent(
             .fillMaxHeight()
             .width(drawerWidth)
             .clipToBounds()
-            .background(MaterialTheme.colorScheme.surface)
+            .background(com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.surface)
     ) {
         Column(
             modifier = Modifier
@@ -165,16 +164,15 @@ private fun NavigationDrawerScope.TvMainDrawerContent(
                 Box(modifier = Modifier
                     .fillMaxWidth()
                     .height(48.dp), contentAlignment = Alignment.Center) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-                        val isDarkTheme = LocalDarkTheme.current
-                        Image(
-                            painter = painterResource(R.mipmap.ic_launcher_foreground),
-                            contentDescription = null,
-                            modifier = Modifier.size(36.dp),
-                            colorFilter = if (isDarkTheme) ColorFilter.tint(Color.White, BlendMode.SrcIn) else null
-                        )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        com.v2ray.ang.ui.vanadium.VanadiumBrandMark(size = 32.dp)
                         AppBrandTitle(
-                            style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+                            style = MaterialTheme.typography.titleLarge.copy(
+                                color = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.fg,
+                            ),
                             textAlign = TextAlign.Center
                         )
                     }
@@ -187,7 +185,7 @@ private fun NavigationDrawerScope.TvMainDrawerContent(
                         painter = painterResource(R.drawable.ic_menu_24dp),
                         contentDescription = null,
                         modifier = Modifier.size(24.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.textSec
                     )
                 }
             }
@@ -233,6 +231,53 @@ private fun NavigationDrawerScope.TvMainDrawerContent(
                         )
                 )
             }
+
+            AppDivider(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
+            )
+            val simpleIndex = drawerItems.size
+            TvListItem(
+                selected = false,
+                onClick = {
+                    onClose()
+                    com.v2ray.ang.ui.mobile.compose.ThemeManager.setUiMode(
+                        com.v2ray.ang.ui.vanadium.VanadiumUiMode.SIMPLE,
+                    )
+                },
+                headlineContent = {
+                    TvText(
+                        stringResource(R.string.vanadium_ui_mode_simple),
+                        modifier = Modifier.alpha(labelAlpha),
+                        maxLines = 1,
+                    )
+                },
+                leadingContent = {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_lucide_shield_check),
+                        contentDescription = null,
+                        tint = if (drawerValue == TvDrawerValue.Open && focusedIndex == simpleIndex) {
+                            MaterialTheme.colorScheme.inverseOnSurface
+                        } else {
+                            com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.accent
+                        },
+                    )
+                },
+                scale = TvListItemScale.None,
+                modifier = Modifier
+                    .focusProperties { canFocus = drawerValue == TvDrawerValue.Open }
+                    .focusRequester(focusRequesters[simpleIndex])
+                    .onFocusChanged { if (it.isFocused) focusedIndex = simpleIndex }
+                    .dpadLogicalHorizontalNavigation(onMovePrevious = {}, onMoveNext = onClose)
+                    .dpadVerticalFocusNavigation(
+                        onMoveUp = {
+                            focusRequesters[(simpleIndex - 1).coerceAtLeast(0)].requestFocus()
+                            true
+                        },
+                        onMoveDown = { true },
+                    ),
+            )
         }
     }
 }

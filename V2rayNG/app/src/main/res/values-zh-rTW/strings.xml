@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">v2rayNG</string>
-    <string name="app_widget_name">開關</string>
-    <string name="app_tile_name">開關</string>
+    <string name="app_name" translatable="false">Vanadium</string>
+    <string name="app_widget_name">Vanadium</string>
+    <string name="app_tile_name">Vanadium</string>
     <string name="app_tile_first_use">首次使用此功能，請使用此應用程式新增伺服器</string>
     <string name="navigation_drawer_open">開啟導覽匣</string>
     <string name="navigation_drawer_close">關閉導覽匣</string>
@@ -14,7 +14,7 @@
     <string name="pull_down_to_refresh">請下拉重新整理！</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_service">v2rayNG 服務</string>
+    <string name="notification_channel_service">Vanadium 服務</string>
     <string name="notification_channel_subscription_updates">訂閱更新</string>
     <string name="notification_channel_connection_checks">連線檢查</string>
     <string name="notification_action_stop_v2ray">停止</string>
@@ -596,4 +596,63 @@
     <string name="action_more">更多</string>
     <string name="action_clear">清除</string>
     <string name="connection_connected_tv">已連線</string>
+
+    <!-- Vanadium -->
+    <string name="vanadium_appearance_title">外觀與模式</string>
+    <string name="vanadium_ui_mode_title">介面模式</string>
+    <string name="vanadium_ui_mode_standard">標準模式</string>
+    <string name="vanadium_ui_mode_standard_desc">完整伺服器列表、延遲測試、主題與進階設定。</string>
+    <string name="vanadium_ui_mode_simple">簡易模式</string>
+    <string name="vanadium_ui_mode_simple_desc">超大按鈕、直覺狀態顯示與一鍵自動連線。</string>
+    <string name="vanadium_theme_light_title">淺色主題</string>
+    <string name="vanadium_theme_dark_title">深色主題</string>
+    <string name="vanadium_gradient_wash_title">環境漸層微光</string>
+    <string name="vanadium_gradient_wash_summary">為啟用中的伺服器卡片與背景增添柔和光澤</string>
+    <string name="vanadium_server_view_title">伺服器卡片檢視</string>
+    <string name="vanadium_server_view_summary">以寬敞卡片取代精簡列表顯示節點</string>
+    <string name="vanadium_simple_allow_qr_title">在簡易模式顯示掃描 QR 碼</string>
+    <string name="vanadium_simple_allow_sub_title">在簡易模式顯示更新伺服器</string>
+    <string name="vanadium_filter_all">全部</string>
+    <string name="vanadium_filter_fast">快速</string>
+    <string name="vanadium_filter_active">使用中</string>
+    <string name="vanadium_filter_untested">未測速</string>
+    <string name="vanadium_view_cards">卡片檢視</string>
+    <string name="vanadium_view_list">列表檢視</string>
+    <string name="vanadium_timeout">逾時</string>
+    <string name="vanadium_speed_up">上傳 %1$s</string>
+    <string name="vanadium_speed_down">下載 %1$s</string>
+    <string name="vanadium_no_servers_title">尚未設定伺服器</string>
+    <string name="vanadium_no_servers_body">請透過掃描 QR 碼或貼上設定連結來新增伺服器。</string>
+    <string name="vanadium_welcome_title">歡迎使用 Vanadium</string>
+    <string name="vanadium_welcome_subtitle">選擇最適合您的介面模式，隨時可在設定中切換。</string>
+    <string name="vanadium_welcome_continue">繼續</string>
+    <string name="vanadium_simple_status_off">尚未連線</string>
+    <string name="vanadium_simple_status_off_detail">準備好後點擊下方按鈕即可連線。</string>
+    <string name="vanadium_simple_status_on">已連線並受保護</string>
+    <string name="vanadium_simple_status_on_detail">您的連線目前運作正常。</string>
+    <string name="vanadium_simple_status_picking">正在尋找最快伺服器…</string>
+    <string name="vanadium_simple_status_picking_detail">正在測試可用伺服器並自動連線。</string>
+    <string name="vanadium_simple_status_issue">連線發生問題</string>
+    <string name="vanadium_simple_status_issue_detail">點擊「修復連線」切換到可用的伺服器。</string>
+    <string name="vanadium_simple_tap_connect">點擊連線</string>
+    <string name="vanadium_simple_tap_disconnect">點擊中斷連線</string>
+    <string name="vanadium_simple_location_label">目前位置</string>
+    <string name="vanadium_simple_no_location">未選擇伺服器</string>
+    <string name="vanadium_simple_change_location">更換位置</string>
+    <string name="vanadium_simple_fix_connection">修復連線</string>
+    <string name="vanadium_simple_fix_connection_desc">自動測速並連線至最快的伺服器</string>
+    <string name="vanadium_simple_refresh_servers">重新整理伺服器</string>
+    <string name="vanadium_simple_scan_qr">掃描 QR 碼</string>
+    <string name="vanadium_simple_paste_link">貼上連結</string>
+    <string name="vanadium_simple_switch_standard">切換到標準模式</string>
+    <string name="vanadium_simple_switch_confirm_title">切換到標準模式？</string>
+    <string name="vanadium_simple_switch_confirm_body">您將看到完整伺服器細節、主題與進階設定，隨時可在設定中切回簡易模式。</string>
+    <string name="vanadium_simple_quality_fast">極快</string>
+    <string name="vanadium_simple_quality_good">良好</string>
+    <string name="vanadium_simple_quality_slow">較慢</string>
+    <string name="vanadium_simple_quality_untested">未測速</string>
+    <string name="vanadium_simple_auto_switched">已連線至最快伺服器：%1$s</string>
+    <string name="vanadium_simple_auto_none">找不到可用伺服器，請嘗試更新清單。</string>
+    <string name="vanadium_simple_pick_location_title">選擇位置</string>
+    <string name="vanadium_credits_upstream">基於 v2rayNG 建置，融合 Vanadium 桌面美學與 CUI 設計原則</string>
 </resources>

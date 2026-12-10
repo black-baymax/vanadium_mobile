@@ -73,6 +73,7 @@ fun AppTopBar(
     onSearchClose: () -> Unit = {},
     searchPlaceholder: String? = null,
     navigationIcon: @Composable (() -> Unit)? = null,
+    titleContent: (@Composable () -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     Column {
@@ -84,6 +85,8 @@ fun AppTopBar(
                         onQueryChange = onSearchQueryChange,
                         placeholder = searchPlaceholder
                     )
+                } else if (titleContent != null) {
+                    titleContent()
                 } else {
                     Text(text = title)
                 }
@@ -102,18 +105,22 @@ fun AppTopBar(
             },
             actions = actions,
             colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surface,
-                titleContentColor = MaterialTheme.colorScheme.onSurface,
-                navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
-                actionIconContentColor = MaterialTheme.colorScheme.onSurface
+                containerColor = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.surface,
+                titleContentColor = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.fg,
+                navigationIconContentColor = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.fg,
+                actionIconContentColor = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.fg
             )
         )
+        com.v2ray.ang.ui.vanadium.VanadiumHairlineDivider()
         AnimatedVisibility(
             visible = isLoading,
             enter = expandVertically(),
             exit = shrinkVertically()
         ) {
-            LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.secondary)
+            LinearProgressIndicator(
+                modifier = Modifier.fillMaxWidth(),
+                color = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.accent,
+            )
         }
     }
 }
@@ -226,8 +233,11 @@ fun ItemDivider() {
 
 @Composable
 fun AppDivider(modifier: Modifier = Modifier) {
-    val color = if (LocalDarkTheme.current) dividerColorDark else dividerColorLight
-    HorizontalDivider(modifier = modifier.fillMaxWidth(), thickness = 1.dp, color = color)
+    HorizontalDivider(
+        modifier = modifier.fillMaxWidth(),
+        thickness = 1.dp,
+        color = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.borderSubtle,
+    )
 }
 
 @Composable

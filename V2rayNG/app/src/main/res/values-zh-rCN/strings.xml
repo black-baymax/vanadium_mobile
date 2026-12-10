@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">v2rayNG</string>
-    <string name="app_widget_name">开关</string>
-    <string name="app_tile_name">开关</string>
+    <string name="app_name" translatable="false">Vanadium</string>
+    <string name="app_widget_name">Vanadium</string>
+    <string name="app_tile_name">Vanadium</string>
     <string name="app_tile_first_use">初次使用此功能请先用 APP 添加配置</string>
     <string name="navigation_drawer_open">打开导航栏</string>
     <string name="navigation_drawer_close">关闭导航栏</string>
@@ -14,7 +14,7 @@
     <string name="pull_down_to_refresh">请下拉刷新!</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_service">v2rayNG 服务</string>
+    <string name="notification_channel_service">Vanadium 服务</string>
     <string name="notification_channel_subscription_updates">订阅更新</string>
     <string name="notification_channel_connection_checks">连接检查</string>
     <string name="notification_action_stop_v2ray">停止</string>
@@ -596,4 +596,63 @@
     <string name="action_more">更多</string>
     <string name="action_clear">清除</string>
     <string name="connection_connected_tv">已连接</string>
+
+    <!-- Vanadium -->
+    <string name="vanadium_appearance_title">外观与模式</string>
+    <string name="vanadium_ui_mode_title">界面模式</string>
+    <string name="vanadium_ui_mode_standard">标准模式</string>
+    <string name="vanadium_ui_mode_standard_desc">完整服务器列表、延迟测试、主题与高级设置。</string>
+    <string name="vanadium_ui_mode_simple">简易模式</string>
+    <string name="vanadium_ui_mode_simple_desc">超大按钮、通俗状态提示与一键自动优选连接。</string>
+    <string name="vanadium_theme_light_title">浅色主题</string>
+    <string name="vanadium_theme_dark_title">深色主题</string>
+    <string name="vanadium_gradient_wash_title">微光渐变背景</string>
+    <string name="vanadium_gradient_wash_summary">为已选服务器卡片和背景添加柔和光晕</string>
+    <string name="vanadium_server_view_title">服务器卡片视图</string>
+    <string name="vanadium_server_view_summary">以宽敞卡片代替紧凑列表显示节点</string>
+    <string name="vanadium_simple_allow_qr_title">简易模式显示扫码按钮</string>
+    <string name="vanadium_simple_allow_sub_title">简易模式显示刷新服务器</string>
+    <string name="vanadium_filter_all">全部</string>
+    <string name="vanadium_filter_fast">快速</string>
+    <string name="vanadium_filter_active">已连接</string>
+    <string name="vanadium_filter_untested">未测速</string>
+    <string name="vanadium_view_cards">卡片视图</string>
+    <string name="vanadium_view_list">列表视图</string>
+    <string name="vanadium_timeout">超时</string>
+    <string name="vanadium_speed_up">上传 %1$s</string>
+    <string name="vanadium_speed_down">下载 %1$s</string>
+    <string name="vanadium_no_servers_title">暂无服务器配置</string>
+    <string name="vanadium_no_servers_body">请通过扫描二维码或粘贴配置链接添加节点。</string>
+    <string name="vanadium_welcome_title">欢迎使用 Vanadium</string>
+    <string name="vanadium_welcome_subtitle">选择适合您的界面风格，随时可在设置中切换。</string>
+    <string name="vanadium_welcome_continue">继续</string>
+    <string name="vanadium_simple_status_off">未连接</string>
+    <string name="vanadium_simple_status_off_detail">准备好后点击下方大按钮即可连接。</string>
+    <string name="vanadium_simple_status_on">已连接并受保护</string>
+    <string name="vanadium_simple_status_on_detail">当前网络加速正常运行中。</string>
+    <string name="vanadium_simple_status_picking">正在寻找最快节点…</string>
+    <string name="vanadium_simple_status_picking_detail">正在测试可用服务器并自动连接。</string>
+    <string name="vanadium_simple_status_issue">连接遇到问题</string>
+    <string name="vanadium_simple_status_issue_detail">点击“修复连接”自动切换到可用节点。</string>
+    <string name="vanadium_simple_tap_connect">点击连接</string>
+    <string name="vanadium_simple_tap_disconnect">点击断开</string>
+    <string name="vanadium_simple_location_label">当前节点</string>
+    <string name="vanadium_simple_no_location">未选择节点</string>
+    <string name="vanadium_simple_change_location">更换节点</string>
+    <string name="vanadium_simple_fix_connection">修复连接</string>
+    <string name="vanadium_simple_fix_connection_desc">自动测速并连接最快节点</string>
+    <string name="vanadium_simple_refresh_servers">更新节点</string>
+    <string name="vanadium_simple_scan_qr">扫描二维码</string>
+    <string name="vanadium_simple_paste_link">粘贴链接</string>
+    <string name="vanadium_simple_switch_standard">切换到标准模式</string>
+    <string name="vanadium_simple_switch_confirm_title">切换到标准模式？</string>
+    <string name="vanadium_simple_switch_confirm_body">您将看到完整节点信息、主题与高级设置，随时可在设置中切回简易模式。</string>
+    <string name="vanadium_simple_quality_fast">极快</string>
+    <string name="vanadium_simple_quality_good">良好</string>
+    <string name="vanadium_simple_quality_slow">较慢</string>
+    <string name="vanadium_simple_quality_untested">未测速</string>
+    <string name="vanadium_simple_auto_switched">已切换到最快节点：%1$s</string>
+    <string name="vanadium_simple_auto_none">未找到可用节点，请尝试刷新节点列表。</string>
+    <string name="vanadium_simple_pick_location_title">选择节点</string>
+    <string name="vanadium_credits_upstream">基于 v2rayNG 构建，融合 Vanadium 桌面美学与 CUI 设计规范</string>
 </resources>

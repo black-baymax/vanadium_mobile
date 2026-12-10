@@ -10,6 +10,7 @@ import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -193,69 +194,81 @@ internal fun TvMainScreen(
             onClose = ::closeDrawer,
             onNavigate = onNavigate
         ) {
-            Scaffold(
-                contentWindowInsets = ScaffoldDefaults.contentWindowInsets,
-                topBar = {
-                    TvMainTopBar(
-                        isLoading = isLoading,
-                        isRunning = uiState.isRunning,
-                        showSearch = showSearch,
-                        searchQuery = uiState.searchQuery,
-                        focusRequesters = topBarFocus,
-                        onSearchQueryChange = { onAction(MainAction.Search(it)) },
-                        onSearchClose = ::closeSearch,
-                        onSearchOpen = { showSearch = true },
-                        onOpenDrawer = { openDrawer(TvMainFocusTarget.Toolbar) },
-                        onMoveDown = { selectedGroup?.let { focusGroupTab(it.id) } ?: false },
-                        onAction = onAction,
-                        onBulkDelete = dialogs.bulkDelete
-                    )
-                },
-                bottomBar = {
-                    val connection = stringResource(if (uiState.isRunning) R.string.connection_connected_tv else R.string.connection_not_connected)
-                    val details = when (uiState.status) {
-                        MainStatus.Connected, MainStatus.Disconnected -> ""
-                        else -> mainViewModel.formatStatus(uiState.status).replace('\n', ' ')
-                    }
-                    MainTvStatusBar(connection, details)
-                }
-            ) { innerPadding ->
-                if (selectedGroup != null) {
-                    Column(modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)) {
-                        if (tabState != null && requestTabFocus != null) {
-                            TvGroupTabBar(
-                                groups, mainViewModel, selectedGroupIndex, tabState, tabOrder, requestTabFocus,
-                                onOpenDrawer = { id -> openDrawer(TvMainFocusTarget.GroupTab(id)) },
-                                onMoveUp = { topBarFocus.start.requestFocus() },
-                                onSelectGroup = { onAction(MainAction.SelectGroup(it)) }
-                            )
+            val gradientWashEnabled by com.v2ray.ang.ui.mobile.compose.ThemeManager.gradientWashEnabled.collectAsState()
+            com.v2ray.ang.ui.vanadium.VanadiumAmbientBackdrop(
+                modifier = Modifier.fillMaxSize(),
+                gradientWashEnabled = gradientWashEnabled,
+            ) {
+                Scaffold(
+                    containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                    contentWindowInsets = ScaffoldDefaults.contentWindowInsets,
+                    topBar = {
+                        TvMainTopBar(
+                            isLoading = isLoading,
+                            isRunning = uiState.isRunning,
+                            showSearch = showSearch,
+                            searchQuery = uiState.searchQuery,
+                            focusRequesters = topBarFocus,
+                            onSearchQueryChange = { onAction(MainAction.Search(it)) },
+                            onSearchClose = ::closeSearch,
+                            onSearchOpen = { showSearch = true },
+                            onOpenDrawer = { openDrawer(TvMainFocusTarget.Toolbar) },
+                            onMoveDown = { selectedGroup?.let { focusGroupTab(it.id) } ?: false },
+                            onAction = onAction,
+                            onBulkDelete = dialogs.bulkDelete
+                        )
+                    },
+                    bottomBar = {
+                        val connection = stringResource(if (uiState.isRunning) R.string.connection_connected_tv else R.string.connection_not_connected)
+                        val details = when (uiState.status) {
+                            MainStatus.Connected, MainStatus.Disconnected -> ""
+                            else -> mainViewModel.formatStatus(uiState.status).replace('\n', ' ')
                         }
-                        groupScrollStates.SaveableStateProvider(selectedGroup.id) {
-                            TvProfileGroup(
-                                group = selectedGroup,
-                                mainViewModel = mainViewModel,
-                                uiState = uiState,
-                                scroll = rememberTvProfileScrollState(),
-                                onAction = onAction,
-                                focusToRestore = focusToRestore.takeUnless { isDrawerOpen },
-                                onFocusRestored = { target, restored ->
-                                    if (editorOrigin == target) editorOrigin = null
-                                    if (focusToRestore == target) {
-                                        focusToRestore = if (restored) null else TvMainFocusTarget.Toolbar
-                                    }
-                                },
-                                revealActiveProfile = editorOrigin == null && drawerOrigin !is TvMainFocusTarget.Profile,
-                                dialogs = dialogs,
-                                revealGeneration = profileRevealGeneration,
-                                lastReveals = lastReveals,
-                                onOpenDrawer = ::openDrawer,
-                                onBackToToolbar = { topBarFocus.start.requestFocus() },
-                                onUpFromFirstRow = if (tabState != null) {
-                                    { focusGroupTab(selectedGroup.id) }
-                                } else null
-                            )
+                        MainTvStatusBar(
+                            displayText = connection,
+                            testDisplayText = details,
+                            isRunning = uiState.isRunning,
+                            speedTelemetry = mainViewModel.speedTelemetry,
+                        )
+                    }
+                ) { innerPadding ->
+                    if (selectedGroup != null) {
+                        Column(modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding)) {
+                            if (tabState != null && requestTabFocus != null) {
+                                TvGroupTabBar(
+                                    groups, mainViewModel, selectedGroupIndex, tabState, tabOrder, requestTabFocus,
+                                    onOpenDrawer = { id -> openDrawer(TvMainFocusTarget.GroupTab(id)) },
+                                    onMoveUp = { topBarFocus.start.requestFocus() },
+                                    onSelectGroup = { onAction(MainAction.SelectGroup(it)) }
+                                )
+                            }
+                            groupScrollStates.SaveableStateProvider(selectedGroup.id) {
+                                TvProfileGroup(
+                                    group = selectedGroup,
+                                    mainViewModel = mainViewModel,
+                                    uiState = uiState,
+                                    scroll = rememberTvProfileScrollState(),
+                                    onAction = onAction,
+                                    focusToRestore = focusToRestore.takeUnless { isDrawerOpen },
+                                    onFocusRestored = { target, restored ->
+                                        if (editorOrigin == target) editorOrigin = null
+                                        if (focusToRestore == target) {
+                                            focusToRestore = if (restored) null else TvMainFocusTarget.Toolbar
+                                        }
+                                    },
+                                    revealActiveProfile = editorOrigin == null && drawerOrigin !is TvMainFocusTarget.Profile,
+                                    dialogs = dialogs,
+                                    revealGeneration = profileRevealGeneration,
+                                    lastReveals = lastReveals,
+                                    onOpenDrawer = ::openDrawer,
+                                    onBackToToolbar = { topBarFocus.start.requestFocus() },
+                                    onUpFromFirstRow = if (tabState != null) {
+                                        { focusGroupTab(selectedGroup.id) }
+                                    } else null
+                                )
+                            }
                         }
                     }
                 }

@@ -66,7 +66,7 @@ internal fun TvIconButton(
     contentDescription: String? = label
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(12.dp)
     val resolvedContentColor = contentColor ?: MaterialTheme.colorScheme.onSurface
     val interactionSource = remember { MutableInteractionSource() }
 

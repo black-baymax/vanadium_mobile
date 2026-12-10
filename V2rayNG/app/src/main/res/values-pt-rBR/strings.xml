@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">v2rayNG</string>
-    <string name="app_widget_name">Alternar</string>
-    <string name="app_tile_name">Alternar</string>
+    <string name="app_name" translatable="false">Vanadium</string>
+    <string name="app_widget_name">Vanadium</string>
+    <string name="app_tile_name">Vanadium</string>
     <string name="app_tile_first_use">Adicione um perfil no app antes de usar este recurso.</string>
     <string name="navigation_drawer_open">Abrir menu de navegação</string>
     <string name="navigation_drawer_close">Fechar menu de navegação</string>
@@ -14,7 +14,7 @@
     <string name="pull_down_to_refresh">Puxe para baixo para atualizar!</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_service">Serviço do v2rayNG</string>
+    <string name="notification_channel_service">Serviço do Vanadium</string>
     <string name="notification_channel_subscription_updates">Atualizações de assinaturas</string>
     <string name="notification_channel_connection_checks">Verificações de conexão</string>
     <string name="notification_action_stop_v2ray">Parar</string>
@@ -597,4 +597,63 @@
     <string name="action_back">Voltar</string>
     <string name="action_more">Mais</string>
     <string name="action_clear">Limpar</string>
+
+    <!-- Vanadium -->
+    <string name="vanadium_appearance_title">Aparência e Modo</string>
+    <string name="vanadium_ui_mode_title">Modo da interface</string>
+    <string name="vanadium_ui_mode_standard">Modo padrão</string>
+    <string name="vanadium_ui_mode_standard_desc">Lista completa de servidores, testes de latência, temas e opções avançadas.</string>
+    <string name="vanadium_ui_mode_simple">Modo simples</string>
+    <string name="vanadium_ui_mode_simple_desc">Botões grandes, status claro e conexão automática com um toque.</string>
+    <string name="vanadium_theme_light_title">Paleta clara</string>
+    <string name="vanadium_theme_dark_title">Paleta escura</string>
+    <string name="vanadium_gradient_wash_title">Brilho de fundo suave</string>
+    <string name="vanadium_gradient_wash_summary">Realce sutil nos cartões de servidor ativos e no fundo</string>
+    <string name="vanadium_server_view_title">Visualização em cartões</string>
+    <string name="vanadium_server_view_summary">Mostrar servidores como cartões amplos em vez de lista compacta</string>
+    <string name="vanadium_simple_allow_qr_title">Mostrar leitor QR no modo simples</string>
+    <string name="vanadium_simple_allow_sub_title">Mostrar atualizar servidores no modo simples</string>
+    <string name="vanadium_filter_all">Todos</string>
+    <string name="vanadium_filter_fast">Rápidos</string>
+    <string name="vanadium_filter_active">Ativo</string>
+    <string name="vanadium_filter_untested">Não testados</string>
+    <string name="vanadium_view_cards">Cartões</string>
+    <string name="vanadium_view_list">Lista</string>
+    <string name="vanadium_timeout">Tempo esgotado</string>
+    <string name="vanadium_speed_up">Sub %1$s</string>
+    <string name="vanadium_speed_down">Desc %1$s</string>
+    <string name="vanadium_no_servers_title">Nenhum servidor configurado</string>
+    <string name="vanadium_no_servers_body">Adicione um servidor lendo um QR code ou colando um link.</string>
+    <string name="vanadium_welcome_title">Bem-vindo ao Vanadium</string>
+    <string name="vanadium_welcome_subtitle">Escolha o visual ideal para você. Você pode mudar depois nas Configurações.</string>
+    <string name="vanadium_welcome_continue">Continuar</string>
+    <string name="vanadium_simple_status_off">Desconectado</string>
+    <string name="vanadium_simple_status_off_detail">Toque no botão abaixo quando quiser conectar.</string>
+    <string name="vanadium_simple_status_on">Conectado e Protegido</string>
+    <string name="vanadium_simple_status_on_detail">Sua conexão está ativa e funcionando bem.</string>
+    <string name="vanadium_simple_status_picking">Procurando o servidor mais rápido…</string>
+    <string name="vanadium_simple_status_picking_detail">Testando servidores disponíveis e conectando automaticamente.</string>
+    <string name="vanadium_simple_status_issue">Problema na conexão</string>
+    <string name="vanadium_simple_status_issue_detail">Toque em «Corrigir conexão» para mudar para um servidor funcional.</string>
+    <string name="vanadium_simple_tap_connect">Toque para conectar</string>
+    <string name="vanadium_simple_tap_disconnect">Toque para desconectar</string>
+    <string name="vanadium_simple_location_label">Localização atual</string>
+    <string name="vanadium_simple_no_location">Nenhum servidor selecionado</string>
+    <string name="vanadium_simple_change_location">Mudar localização</string>
+    <string name="vanadium_simple_fix_connection">Corrigir conexão</string>
+    <string name="vanadium_simple_fix_connection_desc">Testar e conectar automaticamente ao servidor mais rápido</string>
+    <string name="vanadium_simple_refresh_servers">Atualizar servidores</string>
+    <string name="vanadium_simple_scan_qr">Ler QR code</string>
+    <string name="vanadium_simple_paste_link">Colar link</string>
+    <string name="vanadium_simple_switch_standard">Mudar para o Modo Padrão</string>
+    <string name="vanadium_simple_switch_confirm_title">Mudar para o Modo Padrão?</string>
+    <string name="vanadium_simple_switch_confirm_body">Você verá todos os detalhes dos servidores, temas e ajustes avançados. Você pode voltar pelas Configurações.</string>
+    <string name="vanadium_simple_quality_fast">Rápido</string>
+    <string name="vanadium_simple_quality_good">Bom</string>
+    <string name="vanadium_simple_quality_slow">Lento</string>
+    <string name="vanadium_simple_quality_untested">Não testado</string>
+    <string name="vanadium_simple_auto_switched">Conectado ao servidor mais rápido: %1$s</string>
+    <string name="vanadium_simple_auto_none">Nenhum servidor funcionando. Tente atualizar a lista.</string>
+    <string name="vanadium_simple_pick_location_title">Escolher localização</string>
+    <string name="vanadium_credits_upstream">Baseado no v2rayNG com estética Vanadium e princípios CUI</string>
 </resources>

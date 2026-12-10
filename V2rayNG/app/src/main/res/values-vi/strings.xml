@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">v2rayNG</string>
-    <string name="app_widget_name">Kết nối ngay</string>
-    <string name="app_tile_name">Kết nối ngay</string>
-    <string name="app_tile_first_use">Vui lòng thêm một cấu hình vào v2rayNG để sử dụng!</string>
+    <string name="app_name" translatable="false">Vanadium</string>
+    <string name="app_widget_name">Vanadium</string>
+    <string name="app_tile_name">Vanadium</string>
+    <string name="app_tile_first_use">Vui lòng thêm một cấu hình vào Vanadium để sử dụng!</string>
     <string name="navigation_drawer_open">Mở Menu ứng dụng</string>
     <string name="navigation_drawer_close">Đóng Menu ứng dụng</string>
     <string name="migration_success">Đã chuyển dữ liệu!</string>
@@ -14,20 +14,20 @@
     <string name="pull_down_to_refresh">Kéo xuống để làm mới!</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_service">Dịch vụ v2rayNG</string>
+    <string name="notification_channel_service">Dịch vụ Vanadium</string>
     <string name="notification_channel_subscription_updates">Cập nhật gói đăng ký</string>
     <string name="notification_channel_connection_checks">Kiểm tra kết nối</string>
-    <string name="notification_action_stop_v2ray">Ngắt kết nối v2rayNG</string>
-    <string name="toast_permission_denied">Vui lòng cấp các quyền cần thiết cho v2rayNG. Bạn có thể đã từ chối quyền truy cập máy ảnh hoặc bộ nhớ.</string>
+    <string name="notification_action_stop_v2ray">Ngắt kết nối Vanadium</string>
+    <string name="toast_permission_denied">Vui lòng cấp các quyền cần thiết cho Vanadium. Bạn có thể đã từ chối quyền truy cập máy ảnh hoặc bộ nhớ.</string>
     <string name="toast_permission_denied_notification">Không thể nhận quyền thông báo</string>
     <string name="notification_action_more">Nhấn để biết thêm…</string>
-    <string name="toast_services_start">Đang khởi động v2rayNG…</string>
-    <string name="toast_services_stop">Đã dừng v2rayNG!</string>
-    <string name="toast_services_success">Đã khởi động v2rayNG!</string>
-    <string name="toast_services_failure">Không thể khởi động v2rayNG, kiểm tra lại cấu hình!</string>
+    <string name="toast_services_start">Đang khởi động Vanadium…</string>
+    <string name="toast_services_stop">Đã dừng Vanadium!</string>
+    <string name="toast_services_success">Đã khởi động Vanadium!</string>
+    <string name="toast_services_failure">Không thể khởi động Vanadium, kiểm tra lại cấu hình!</string>
 
     <!--ServerActivity-->
-    <string name="title_server">v2rayNG</string>
+    <string name="title_server">Vanadium</string>
     <string name="menu_item_add_config">Thêm cấu hình</string>
     <string name="menu_item_save_config">Lưu cấu hình</string>
     <string name="menu_item_edit_config">Chỉnh sửa cấu hình</string>
@@ -393,7 +393,7 @@
     <string name="toast_server_not_found_in_group">Không tìm thấy máy chủ đã chọn trong nhóm hiện tại</string>
     <string name="title_locate_selected_config">Tìm cấu hình đã chọn</string>
 
-    <string name="tasker_start_service">Khởi động v2rayNG</string>
+    <string name="tasker_start_service">Khởi động Vanadium</string>
     <string name="tasker_setting_confirm">Xác nhận</string>
 
     <!-- RoutingSettingActivity -->
@@ -596,4 +596,63 @@
     <string name="action_more">Thêm</string>
     <string name="action_clear">Xoá</string>
     <string name="connection_connected_tv">Đã kết nối</string>
+
+    <!-- Vanadium -->
+    <string name="vanadium_appearance_title">Giao diện &amp; Chế độ</string>
+    <string name="vanadium_ui_mode_title">Chế độ giao diện</string>
+    <string name="vanadium_ui_mode_standard">Chế độ chuẩn</string>
+    <string name="vanadium_ui_mode_standard_desc">Đầy đủ danh sách máy chủ, đo độ trễ, chủ đề và tùy chọn nâng cao.</string>
+    <string name="vanadium_ui_mode_simple">Chế độ đơn giản</string>
+    <string name="vanadium_ui_mode_simple_desc">Nút bấm lớn, trạng thái dễ hiểu và tự động chọn máy chủ một chạm.</string>
+    <string name="vanadium_theme_light_title">Bảng màu sáng</string>
+    <string name="vanadium_theme_dark_title">Bảng màu tối</string>
+    <string name="vanadium_gradient_wash_title">Hiệu ứng chuyển sắc nhẹ</string>
+    <string name="vanadium_gradient_wash_summary">Ánh sáng nhẹ trên thẻ máy chủ đang bật và nền</string>
+    <string name="vanadium_server_view_title">Dạng thẻ máy chủ</string>
+    <string name="vanadium_server_view_summary">Hiển thị máy chủ thành thẻ rộng rãi thay vì danh sách gọn</string>
+    <string name="vanadium_simple_allow_qr_title">Hiện quét QR trong chế độ đơn giản</string>
+    <string name="vanadium_simple_allow_sub_title">Hiện cập nhật máy chủ trong chế độ đơn giản</string>
+    <string name="vanadium_filter_all">Tất cả</string>
+    <string name="vanadium_filter_fast">Nhanh</string>
+    <string name="vanadium_filter_active">Đang bật</string>
+    <string name="vanadium_filter_untested">Chưa thử</string>
+    <string name="vanadium_view_cards">Dạng thẻ</string>
+    <string name="vanadium_view_list">Danh sách</string>
+    <string name="vanadium_timeout">Hết giờ</string>
+    <string name="vanadium_speed_up">Tải lên %1$s</string>
+    <string name="vanadium_speed_down">Tải xuống %1$s</string>
+    <string name="vanadium_no_servers_title">Chưa có máy chủ nào</string>
+    <string name="vanadium_no_servers_body">Thêm máy chủ bằng cách quét mã QR hoặc dán liên kết cấu hình.</string>
+    <string name="vanadium_welcome_title">Chào mừng đến với Vanadium</string>
+    <string name="vanadium_welcome_subtitle">Chọn giao diện phù hợp nhất. Bạn có thể đổi bất cứ lúc nào trong Cài đặt.</string>
+    <string name="vanadium_welcome_continue">Tiếp tục</string>
+    <string name="vanadium_simple_status_off">Chưa kết nối</string>
+    <string name="vanadium_simple_status_off_detail">Nhấn nút lớn bên dưới khi bạn sẵn sàng kết nối.</string>
+    <string name="vanadium_simple_status_on">Đã kết nối &amp; An toàn</string>
+    <string name="vanadium_simple_status_on_detail">Kết nối của bạn đang hoạt động bình thường.</string>
+    <string name="vanadium_simple_status_picking">Đang tìm máy chủ nhanh nhất…</string>
+    <string name="vanadium_simple_status_picking_detail">Đang kiểm tra các máy chủ và tự động kết nối.</string>
+    <string name="vanadium_simple_status_issue">Sự cố kết nối</string>
+    <string name="vanadium_simple_status_issue_detail">Nhấn «Sửa kết nối» để chuyển sang máy chủ hoạt động.</string>
+    <string name="vanadium_simple_tap_connect">Chạm để kết nối</string>
+    <string name="vanadium_simple_tap_disconnect">Chạm để ngắt kết nối</string>
+    <string name="vanadium_simple_location_label">Vị trí hiện tại</string>
+    <string name="vanadium_simple_no_location">Chưa chọn máy chủ</string>
+    <string name="vanadium_simple_change_location">Đổi vị trí</string>
+    <string name="vanadium_simple_fix_connection">Sửa kết nối</string>
+    <string name="vanadium_simple_fix_connection_desc">Tự động kiểm tra và kết nối máy chủ nhanh nhất</string>
+    <string name="vanadium_simple_refresh_servers">Làm mới máy chủ</string>
+    <string name="vanadium_simple_scan_qr">Quét mã QR</string>
+    <string name="vanadium_simple_paste_link">Dán liên kết</string>
+    <string name="vanadium_simple_switch_standard">Chuyển sang chế độ chuẩn</string>
+    <string name="vanadium_simple_switch_confirm_title">Chuyển sang chế độ chuẩn?</string>
+    <string name="vanadium_simple_switch_confirm_body">Bạn sẽ thấy đầy đủ thông số máy chủ, chủ đề và cài đặt nâng cao. Bạn có thể quay lại trong Cài đặt.</string>
+    <string name="vanadium_simple_quality_fast">Nhanh</string>
+    <string name="vanadium_simple_quality_good">Tốt</string>
+    <string name="vanadium_simple_quality_slow">Chậm</string>
+    <string name="vanadium_simple_quality_untested">Chưa kiểm tra</string>
+    <string name="vanadium_simple_auto_switched">Đã kết nối máy chủ nhanh nhất: %1$s</string>
+    <string name="vanadium_simple_auto_none">Không tìm thấy máy chủ hoạt động. Hãy thử làm mới danh sách.</string>
+    <string name="vanadium_simple_pick_location_title">Chọn vị trí</string>
+    <string name="vanadium_credits_upstream">Xây dựng trên nền v2rayNG với thẩm mỹ Vanadium và nguyên tắc CUI</string>
 </resources>

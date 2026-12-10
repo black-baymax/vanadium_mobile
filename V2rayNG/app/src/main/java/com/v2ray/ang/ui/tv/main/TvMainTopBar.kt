@@ -42,7 +42,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.compose.colorFabActive
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
 import com.v2ray.ang.ui.mobile.main.MainAction
 import com.v2ray.ang.ui.mobile.main.component.ImportMenuAction
@@ -122,7 +121,7 @@ internal fun TvMainTopBar(
                 expanded = expanded,
                 onDismissRequest = close,
                 scrollState = scrollState,
-                containerColor = MaterialTheme.colorScheme.surface,
+                containerColor = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.surfaceRaised,
                 modifier = Modifier
                     .heightIn(max = maxMenuHeight)
                     .dpadPopupHorizontalNavigation(
@@ -177,7 +176,7 @@ internal fun TvMainTopBar(
                                     onClick = { onAction(MainAction.ToggleService) },
                                     focusRequester = focus,
                                     modifier = moveDownModifier.dpadOrderedFocusNavigation(focus, focusOrder, onBeforeFirst = onOpenDrawer),
-                                    containerColor = if (isRunning) colorFabActive else Color.Transparent,
+                                    containerColor = if (isRunning) com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.success else Color.Transparent,
                                     contentColor = if (isRunning) Color.White else null
                                 )
 
@@ -218,14 +217,18 @@ internal fun TvMainTopBar(
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surface,
-                titleContentColor = MaterialTheme.colorScheme.onSurface,
-                navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
-                actionIconContentColor = MaterialTheme.colorScheme.onSurface
+                containerColor = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.surface,
+                titleContentColor = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.fg,
+                navigationIconContentColor = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.fg,
+                actionIconContentColor = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.fg
             )
         )
+        com.v2ray.ang.ui.vanadium.VanadiumHairlineDivider()
         AnimatedVisibility(isLoading, enter = expandVertically(), exit = shrinkVertically()) {
-            LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.secondary)
+            LinearProgressIndicator(
+                modifier = Modifier.fillMaxWidth(),
+                color = com.v2ray.ang.ui.vanadium.LocalVanadiumColors.current.accent,
+            )
         }
     }
 }

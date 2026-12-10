@@ -116,11 +116,11 @@ private val NotificationTopOffset = 64.dp
 private val NotificationBottomOffset = 80.dp
 
 // Notification Colors
-private val notificationNormalBgLight = Color(0xD9353A3E)
-private val notificationNormalBgDark = Color(0xD94A4F54)
-private val notificationSuccessBg = Color(0xD9388E3C)
-private val notificationErrorBg = Color(0xD9D50000)
-private val notificationInfoBg = Color(0xD93F51B5)
+private val notificationNormalBgLight = Color(0xF218212F)
+private val notificationNormalBgDark = Color(0xF21E293B)
+private val notificationSuccessBg = Color(0xF215803D)
+private val notificationErrorBg = Color(0xF2DC2626)
+private val notificationInfoBg = Color(0xF22563EB)
 
 @Composable
 fun AppNotificationHost(
@@ -189,9 +189,9 @@ fun AppNotificationHost(
                             .widthIn(max = 420.dp)
                             .heightIn(max = maxNotificationCardHeight)
                             .clickable { onDismiss() },
-                        shape = RoundedCornerShape(20.dp),
+                        shape = RoundedCornerShape(14.dp),
                         color = bgColor,
-                        shadowElevation = 6.dp
+                        shadowElevation = 2.dp
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp),

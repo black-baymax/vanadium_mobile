@@ -1,6 +1,7 @@
 package com.v2ray.ang.ui.mobile.main
 
 import android.graphics.Bitmap
+import androidx.compose.runtime.Immutable
 import com.v2ray.ang.dto.ConnectionTestResult
 import com.v2ray.ang.dto.GroupMapItem
 import com.v2ray.ang.dto.LocateTarget
@@ -17,6 +18,26 @@ sealed interface MainStatus {
     data class ConnectionTest(val result: ConnectionTestResult) : MainStatus
 }
 
+@Immutable
+data class SpeedTelemetryState(
+    val uplinkBps: Long = 0L,
+    val downlinkBps: Long = 0L,
+    val hasSample: Boolean = false,
+)
+
+enum class ServerStatusFilter {
+    ALL,
+    FAST,
+    ACTIVE,
+    UNTESTED,
+}
+
+enum class AutoPickState {
+    IDLE,
+    TESTING,
+    NO_WORKING_SERVER,
+}
+
 /**
  * Main UI state
  */
@@ -28,10 +49,12 @@ data class MainUiState(
     val isTesting: Boolean = false,
     val status: MainStatus = MainStatus.Disconnected,
     val searchQuery: String = "",
+    val statusFilter: ServerStatusFilter = ServerStatusFilter.ALL,
+    val autoPickState: AutoPickState = AutoPickState.IDLE,
     val locateTarget: LocateTarget? = null,
     val confirmRemove: Boolean = false,
     val doubleColumnDisplay: Boolean = false,
-    val shareQRCodeBitmap: Bitmap? = null
+    val shareQRCodeBitmap: Bitmap? = null,
 )
 
 /**
@@ -44,6 +67,8 @@ sealed interface MainAction {
     data object TestCurrentServer : MainAction
     data object TestAllServers : MainAction
     data object TestRealAllServers : MainAction
+    data object AutoSelectFastestAndConnect : MainAction
+    data object ClearAutoPickError : MainAction
     data object RemoveAllServers : MainAction
     data object RemoveDuplicateServers : MainAction
     data object RemoveInvalidServers : MainAction
@@ -63,6 +88,7 @@ sealed interface MainAction {
     data class RemoveServer(val guid: String) : MainAction
     data class EditServer(val guid: String, val profile: ProfileItem) : MainAction
     data class Search(val query: String) : MainAction
+    data class SetStatusFilter(val filter: ServerStatusFilter) : MainAction
     data class ShareQRCode(val guid: String) : MainAction
     data class ShareClipboard(val guid: String) : MainAction
     data class ShareFullContent(val guid: String) : MainAction
@@ -84,6 +110,7 @@ sealed class MainServiceEvent {
     data object StateStartSuccess : MainServiceEvent()
     data class StateStartFailure(val message: String? = null) : MainServiceEvent()
     data object StateStopSuccess : MainServiceEvent()
+    data class SpeedUpdated(val uplinkBps: Long, val downlinkBps: Long) : MainServiceEvent()
     data class MeasureDelayResult(val result: ConnectionTestResult, val requestId: String) : MainServiceEvent()
     data class MeasureDelayCancelled(val requestId: String) : MainServiceEvent()
     data class MeasureConfigSuccess(val result: RealPingResult, val requestId: String) : MainServiceEvent()

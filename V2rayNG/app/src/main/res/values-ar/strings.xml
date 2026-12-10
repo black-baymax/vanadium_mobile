@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">v2rayNG</string>
-    <string name="app_widget_name">التبديل</string>
-    <string name="app_tile_name">التبديل</string>
+    <string name="app_name" translatable="false">Vanadium</string>
+    <string name="app_widget_name">Vanadium</string>
+    <string name="app_tile_name">Vanadium</string>
     <string name="app_tile_first_use">أول استخدام لهذه الميزة، يرجى استخدام التطبيق لإضافة خادم</string>
     <string name="navigation_drawer_open">فتح درج التنقل</string>
     <string name="navigation_drawer_close">إغلاق درج التنقل</string>
@@ -14,7 +14,7 @@
     <string name="pull_down_to_refresh">اسحب لأسفل للتحديث!</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_service">خدمة v2rayNG</string>
+    <string name="notification_channel_service">خدمة Vanadium</string>
     <string name="notification_channel_subscription_updates">تحديثات الاشتراكات</string>
     <string name="notification_channel_connection_checks">فحوص الاتصال</string>
     <string name="notification_action_stop_v2ray">إيقاف</string>
@@ -606,4 +606,63 @@
     <string name="action_more">المزيد</string>
     <string name="action_clear">مسح</string>
     <string name="connection_connected_tv">متصل</string>
+
+    <!-- Vanadium -->
+    <string name="vanadium_appearance_title">المظهر والوضع</string>
+    <string name="vanadium_ui_mode_title">وضع الواجهة</string>
+    <string name="vanadium_ui_mode_standard">الوضع القياسي</string>
+    <string name="vanadium_ui_mode_standard_desc">قائمة الخوادم الكاملة واختبار التأخير والسمات والإعدادات المتقدمة.</string>
+    <string name="vanadium_ui_mode_simple">الوضع البسيط</string>
+    <string name="vanadium_ui_mode_simple_desc">أزرار كبيرة وحالة واضحة واتصال تلقائي بضغطة واحدة.</string>
+    <string name="vanadium_theme_light_title">السمة الفاتحة</string>
+    <string name="vanadium_theme_dark_title">السمة الداكنة</string>
+    <string name="vanadium_gradient_wash_title">توهج الخلفية المتدرج</string>
+    <string name="vanadium_gradient_wash_summary">إبراز لطيف على بطاقة الخادم النشط والخلفية</string>
+    <string name="vanadium_server_view_title">عرض بطاقات الخوادم</string>
+    <string name="vanadium_server_view_summary">عرض الخوادم كبطاقات مريحة بدلاً من قائمة مدمجة</string>
+    <string name="vanadium_simple_allow_qr_title">إظهار ماسح QR في الوضع البسيط</string>
+    <string name="vanadium_simple_allow_sub_title">إظهار تحديث الخوادم في الوضع البسيط</string>
+    <string name="vanadium_filter_all">الكل</string>
+    <string name="vanadium_filter_fast">سريع</string>
+    <string name="vanadium_filter_active">نشط</string>
+    <string name="vanadium_filter_untested">غير مختبر</string>
+    <string name="vanadium_view_cards">عرض البطاقات</string>
+    <string name="vanadium_view_list">عرض القائمة</string>
+    <string name="vanadium_timeout">انتهت المهلة</string>
+    <string name="vanadium_speed_up">رفع %1$s</string>
+    <string name="vanadium_speed_down">تنزيل %1$s</string>
+    <string name="vanadium_no_servers_title">لا توجد خوادم مضافة</string>
+    <string name="vanadium_no_servers_body">أضف خادماً بمسح رمز QR أو لصق رابط الإعداد.</string>
+    <string name="vanadium_welcome_title">مرحباً بك في Vanadium</string>
+    <string name="vanadium_welcome_subtitle">اختر التصميم الأنسب لك. يمكنك التبديل في أي وقت من الإعدادات.</string>
+    <string name="vanadium_welcome_continue">متابعة</string>
+    <string name="vanadium_simple_status_off">غير متصل</string>
+    <string name="vanadium_simple_status_off_detail">اضغط على الزر أدناه عندما تكون مستعداً للاتصال.</string>
+    <string name="vanadium_simple_status_on">متصل ومحمي</string>
+    <string name="vanadium_simple_status_on_detail">اتصالك نشط ويعمل بشكل طبيعي.</string>
+    <string name="vanadium_simple_status_picking">جاري البحث عن أسرع خادم…</string>
+    <string name="vanadium_simple_status_picking_detail">يتم اختبار الخوادم المتاحة والاتصال تلقائياً.</string>
+    <string name="vanadium_simple_status_issue">مشكلة في الاتصال</string>
+    <string name="vanadium_simple_status_issue_detail">اضغط على «إصلاح الاتصال» للانتقال إلى خادم يعمل.</string>
+    <string name="vanadium_simple_tap_connect">اضغط للاتصال</string>
+    <string name="vanadium_simple_tap_disconnect">اضغط لقطع الاتصال</string>
+    <string name="vanadium_simple_location_label">الموقع الحالي</string>
+    <string name="vanadium_simple_no_location">لم يتم تحديد خادم</string>
+    <string name="vanadium_simple_change_location">تغيير الموقع</string>
+    <string name="vanadium_simple_fix_connection">إصلاح الاتصال</string>
+    <string name="vanadium_simple_fix_connection_desc">اختبار تلقائي والاتصال بأسرع خادم</string>
+    <string name="vanadium_simple_refresh_servers">تحديث الخوادم</string>
+    <string name="vanadium_simple_scan_qr">مسح رمز QR</string>
+    <string name="vanadium_simple_paste_link">لصق رابط</string>
+    <string name="vanadium_simple_switch_standard">التبديل إلى الوضع القياسي</string>
+    <string name="vanadium_simple_switch_confirm_title">التبديل إلى الوضع القياسي؟</string>
+    <string name="vanadium_simple_switch_confirm_body">ستظهر تفاصيل الخوادم والسمات والإعدادات المتقدمة. يمكنك العودة من الإعدادات في أي وقت.</string>
+    <string name="vanadium_simple_quality_fast">سريع</string>
+    <string name="vanadium_simple_quality_good">جيد</string>
+    <string name="vanadium_simple_quality_slow">بطيء</string>
+    <string name="vanadium_simple_quality_untested">غير مختبر</string>
+    <string name="vanadium_simple_auto_switched">تم الاتصال بأسرع خادم: %1$s</string>
+    <string name="vanadium_simple_auto_none">لم يتم العثور على خادم يعمل. جرّب تحديث القائمة.</string>
+    <string name="vanadium_simple_pick_location_title">اختر موقعاً</string>
+    <string name="vanadium_credits_upstream">مبني على v2rayNG بتصميم Vanadium ومبادئ CUI</string>
 </resources>

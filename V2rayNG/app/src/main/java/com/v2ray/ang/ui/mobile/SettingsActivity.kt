@@ -3,24 +3,35 @@ package com.v2ray.ang.ui.mobile
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.viewModels
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -47,6 +58,13 @@ import com.v2ray.ang.ui.mobile.compose.SettingsMenuItem
 import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
 import com.v2ray.ang.ui.mobile.compose.ThemeManager
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
+import com.v2ray.ang.ui.vanadium.LocalVanadiumColors
+import com.v2ray.ang.ui.vanadium.LocalVanadiumTokens
+import com.v2ray.ang.ui.vanadium.ServerViewMode
+import com.v2ray.ang.ui.vanadium.VanadiumSectionCard
+import com.v2ray.ang.ui.vanadium.VanadiumThemePicker
+import com.v2ray.ang.ui.vanadium.VanadiumTypography
+import com.v2ray.ang.ui.vanadium.VanadiumUiMode
 import com.v2ray.ang.vm.SettingsViewModel
 import kotlinx.coroutines.launch
 
@@ -145,7 +163,7 @@ fun SettingsScreen(
         )
     }
     var uiModeNight by rememberMmkvString(AppConfig.PREF_UI_MODE_NIGHT, "0")
-    var dynamicColor by rememberMmkvBool(AppConfig.PREF_DYNAMIC_COLOR, true)
+    var dynamicColor by rememberMmkvBool(AppConfig.PREF_DYNAMIC_COLOR, false)
 
     var ipv6Enabled by rememberMmkvBool(AppConfig.PREF_IPV6_ENABLED, false)
     var preferIpv6 by rememberMmkvBool(AppConfig.PREF_PREFER_IPV6, false)
@@ -206,6 +224,7 @@ fun SettingsScreen(
 
     Scaffold(
         contentWindowInsets = WindowInsets(0),
+        containerColor = LocalVanadiumColors.current.bg,
         topBar = {
             AppTopBar(
                 title = stringResource(R.string.title_settings),
@@ -221,6 +240,15 @@ fun SettingsScreen(
                 .verticalScrollbar(scrollState)
                 .verticalScroll(scrollState)
         ) {
+            VanadiumAppearanceSettingsSection(
+                uiModeNight = uiModeNight,
+                uiModeNightEntries = uiModeNightEntries,
+                uiModeNightValues = uiModeNightValues,
+                onNightModeChanged = { value ->
+                    uiModeNight = value
+                    ThemeManager.setThemeMode(value)
+                },
+            )
             CollapsiblePreferenceGroupHeader(
                 title = stringResource(R.string.title_ui_settings),
                 expanded = uiSettingsExpanded,
@@ -275,16 +303,6 @@ fun SettingsScreen(
                     onSelected = {
                         language = it
                         AppLocaleManager.setApplicationLanguage(it)
-                    }
-                )
-                SettingsListItem(
-                    title = stringResource(R.string.title_pref_ui_mode_night),
-                    entries = uiModeNightEntries,
-                    values = uiModeNightValues,
-                    selectedValue = uiModeNight,
-                    onSelected = {
-                        uiModeNight = it
-                        ThemeManager.setThemeMode(it)
                     }
                 )
             }
@@ -739,6 +757,166 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
             NavigationBarsSpacer()
+        }
+    }
+}
+
+@Composable
+private fun VanadiumAppearanceSettingsSection(
+    uiModeNight: String,
+    uiModeNightEntries: List<String>,
+    uiModeNightValues: List<String>,
+    onNightModeChanged: (String) -> Unit,
+) {
+    val colors = LocalVanadiumColors.current
+    val tokens = LocalVanadiumTokens.current
+    val uiMode by ThemeManager.uiMode.collectAsState()
+    val lightThemeId by ThemeManager.lightThemeId.collectAsState()
+    val darkThemeId by ThemeManager.darkThemeId.collectAsState()
+    val gradientWash by ThemeManager.gradientWashEnabled.collectAsState()
+    val serverViewMode by ThemeManager.serverViewMode.collectAsState()
+    val simpleAllowQr by ThemeManager.simpleAllowQr.collectAsState()
+    val simpleAllowSubRefresh by ThemeManager.simpleAllowSubRefresh.collectAsState()
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+    ) {
+        VanadiumSectionCard(
+            title = stringResource(R.string.vanadium_appearance_title),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.vanadium_ui_mode_title),
+                    style = VanadiumTypography.labelLarge,
+                    color = colors.textSec,
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    val modes = listOf(
+                        Triple(
+                            VanadiumUiMode.STANDARD,
+                            R.string.vanadium_ui_mode_standard,
+                            R.string.vanadium_ui_mode_standard_desc,
+                        ),
+                        Triple(
+                            VanadiumUiMode.SIMPLE,
+                            R.string.vanadium_ui_mode_simple,
+                            R.string.vanadium_ui_mode_simple_desc,
+                        ),
+                    )
+                    modes.forEach { (mode, titleRes, descRes) ->
+                        val selected = uiMode == mode
+                        val shape = RoundedCornerShape(tokens.radiusMd)
+                        Surface(
+                            shape = shape,
+                            color = if (selected) colors.accentSubtle else colors.surfaceRaised,
+                            border = BorderStroke(
+                                width = if (selected) 1.5.dp else 1.dp,
+                                color = if (selected) colors.accent else colors.border,
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(shape)
+                                .clickable { ThemeManager.setUiMode(mode) },
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(10.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Text(
+                                    text = stringResource(titleRes),
+                                    style = VanadiumTypography.titleSmall,
+                                    color = if (selected) colors.accent else colors.fg,
+                                )
+                                Text(
+                                    text = stringResource(descRes),
+                                    style = VanadiumTypography.bodySmall,
+                                    color = colors.textSec,
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Text(
+                    text = stringResource(R.string.title_pref_ui_mode_night),
+                    style = VanadiumTypography.labelLarge,
+                    color = colors.textSec,
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    uiModeNightEntries.zip(uiModeNightValues).forEach { (label, value) ->
+                        val selected = uiModeNight == value
+                        val shape = RoundedCornerShape(tokens.radiusSm)
+                        Surface(
+                            shape = shape,
+                            color = if (selected) colors.accentSubtle else colors.surfaceRaised,
+                            border = BorderStroke(
+                                width = if (selected) 1.5.dp else 1.dp,
+                                color = if (selected) colors.accent else colors.border,
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(shape)
+                                .clickable { onNightModeChanged(value) },
+                        ) {
+                            Text(
+                                text = label,
+                                style = VanadiumTypography.labelMedium,
+                                color = if (selected) colors.accent else colors.fg,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+                            )
+                        }
+                    }
+                }
+
+                VanadiumThemePicker(
+                    selectedLightTheme = lightThemeId,
+                    selectedDarkTheme = darkThemeId,
+                    onSelectLightTheme = ThemeManager::setLightThemeId,
+                    onSelectDarkTheme = ThemeManager::setDarkThemeId,
+                )
+            }
+
+            SettingsSwitchItem(
+                title = stringResource(R.string.vanadium_gradient_wash_title),
+                summary = stringResource(R.string.vanadium_gradient_wash_summary),
+                checked = gradientWash,
+                onCheckedChange = ThemeManager::setGradientWashEnabled,
+            )
+            SettingsSwitchItem(
+                title = stringResource(R.string.vanadium_server_view_title),
+                summary = stringResource(R.string.vanadium_server_view_summary),
+                checked = serverViewMode == ServerViewMode.CARDS,
+                onCheckedChange = { useCards ->
+                    ThemeManager.setServerViewMode(
+                        if (useCards) ServerViewMode.CARDS else ServerViewMode.LIST,
+                    )
+                },
+            )
+            SettingsSwitchItem(
+                title = stringResource(R.string.vanadium_simple_allow_qr_title),
+                summary = null,
+                checked = simpleAllowQr,
+                onCheckedChange = ThemeManager::setSimpleAllowQr,
+            )
+            SettingsSwitchItem(
+                title = stringResource(R.string.vanadium_simple_allow_sub_title),
+                summary = null,
+                checked = simpleAllowSubRefresh,
+                onCheckedChange = ThemeManager::setSimpleAllowSubRefresh,
+            )
         }
     }
 }

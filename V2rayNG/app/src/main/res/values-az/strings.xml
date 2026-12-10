@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">v2rayNG</string>
-    <string name="app_widget_name">Keçid</string>
-    <string name="app_tile_name">Keçid</string>
+    <string name="app_name" translatable="false">Vanadium</string>
+    <string name="app_widget_name">Vanadium</string>
+    <string name="app_tile_name">Vanadium</string>
     <string name="app_tile_first_use">Bu funksiyanı istifadə etməzdən əvvəl tətbiqə profil əlavə edin.</string>
     <string name="navigation_drawer_open">Naviqasiya menyusunu açın</string>
     <string name="navigation_drawer_close">Naviqasiya menyusunu bağlayın</string>
@@ -14,7 +14,7 @@
     <string name="pull_down_to_refresh">Yeniləmək üçün aşağı çəkin!</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_service">v2rayNG xidməti</string>
+    <string name="notification_channel_service">Vanadium xidməti</string>
     <string name="notification_channel_subscription_updates">Abunəlik yenilənmələri</string>
     <string name="notification_channel_connection_checks">Bağlantı yoxlamaları</string>
     <string name="notification_action_stop_v2ray">Dayandır</string>
@@ -600,4 +600,63 @@
     <string name="action_more">Daha çox</string>
     <string name="action_clear">Təmizlə</string>
     <string name="connection_connected_tv">Qoşuldu</string>
+
+    <!-- Vanadium -->
+    <string name="vanadium_appearance_title">Görünüş və Rejim</string>
+    <string name="vanadium_ui_mode_title">İnterfeys rejimi</string>
+    <string name="vanadium_ui_mode_standard">Standart rejim</string>
+    <string name="vanadium_ui_mode_standard_desc">Tam server siyahısı, gecikmə testi, mövzular və qabaqcıl seçimlər.</string>
+    <string name="vanadium_ui_mode_simple">Sadə rejim</string>
+    <string name="vanadium_ui_mode_simple_desc">Böyük düymələr, aydın status və bir toxunuşla avtomatik qoşulma.</string>
+    <string name="vanadium_theme_light_title">İşıqlı palitra</string>
+    <string name="vanadium_theme_dark_title">Qaranlıq palitra</string>
+    <string name="vanadium_gradient_wash_title">Yumşaq qradiyent işığı</string>
+    <string name="vanadium_gradient_wash_summary">Aktiv server kartları və fonda zərif parıltı</string>
+    <string name="vanadium_server_view_title">Kart görünüşü</string>
+    <string name="vanadium_server_view_summary">Serverləri yığcam siyahı əvəzinə geniş kartlarda göstər</string>
+    <string name="vanadium_simple_allow_qr_title">Sadə rejimdə QR skaneri göstər</string>
+    <string name="vanadium_simple_allow_sub_title">Sadə rejimdə server yeniləməsini göstər</string>
+    <string name="vanadium_filter_all">Hamısı</string>
+    <string name="vanadium_filter_fast">Sürətli</string>
+    <string name="vanadium_filter_active">Aktiv</string>
+    <string name="vanadium_filter_untested">Yoxlanmayıb</string>
+    <string name="vanadium_view_cards">Kartlar</string>
+    <string name="vanadium_view_list">Siyahı</string>
+    <string name="vanadium_timeout">Vaxt bitdi</string>
+    <string name="vanadium_speed_up">Yükləmə %1$s</string>
+    <string name="vanadium_speed_down">Endirmə %1$s</string>
+    <string name="vanadium_no_servers_title">Server əlavə edilməyib</string>
+    <string name="vanadium_no_servers_body">QR kodu skan edərək və ya keçid yapışdıraraq server əlavə edin.</string>
+    <string name="vanadium_welcome_title">Vanadium-a xoş gəlmisiniz</string>
+    <string name="vanadium_welcome_subtitle">Sizə ən uyğun görünüşü seçin. İstənilən vaxt Ayarlarda dəyişə bilərsiniz.</string>
+    <string name="vanadium_welcome_continue">Davam et</string>
+    <string name="vanadium_simple_status_off">Qoşulmayıb</string>
+    <string name="vanadium_simple_status_off_detail">Qoşulmaq üçün aşağıdakı düyməyə toxunun.</string>
+    <string name="vanadium_simple_status_on">Qoşuldu və Qorunur</string>
+    <string name="vanadium_simple_status_on_detail">Bağlantınız aktivdir və normal işləyir.</string>
+    <string name="vanadium_simple_status_picking">Ən sürətli server axtarılır…</string>
+    <string name="vanadium_simple_status_picking_detail">Serverlər yoxlanılır və avtomatik qoşulur.</string>
+    <string name="vanadium_simple_status_issue">Bağlantı problemi</string>
+    <string name="vanadium_simple_status_issue_detail">İşləyən serverə keçmək üçün «Bağlantını düzəlt» düyməsini sıxın.</string>
+    <string name="vanadium_simple_tap_connect">Qoşulmaq üçün toxunun</string>
+    <string name="vanadium_simple_tap_disconnect">Ayırmaq üçün toxunun</string>
+    <string name="vanadium_simple_location_label">Cari məkan</string>
+    <string name="vanadium_simple_no_location">Server seçilməyib</string>
+    <string name="vanadium_simple_change_location">Məkanı dəyiş</string>
+    <string name="vanadium_simple_fix_connection">Bağlantını düzəlt</string>
+    <string name="vanadium_simple_fix_connection_desc">Avtomatik yoxlayıb ən sürətli serverə qoşulun</string>
+    <string name="vanadium_simple_refresh_servers">Serverləri yenilə</string>
+    <string name="vanadium_simple_scan_qr">QR kodu skan et</string>
+    <string name="vanadium_simple_paste_link">Keçidi yapışdır</string>
+    <string name="vanadium_simple_switch_standard">Standart rejimə keç</string>
+    <string name="vanadium_simple_switch_confirm_title">Standart rejimə keçilsin?</string>
+    <string name="vanadium_simple_switch_confirm_body">Bütün server detalları, mövzular və qabaqcıl ayarlar görünəcək. Ayarlardan geri qayıda bilərsiniz.</string>
+    <string name="vanadium_simple_quality_fast">Sürətli</string>
+    <string name="vanadium_simple_quality_good">Yaxşı</string>
+    <string name="vanadium_simple_quality_slow">Yavaş</string>
+    <string name="vanadium_simple_quality_untested">Yoxlanmayıb</string>
+    <string name="vanadium_simple_auto_switched">Ən sürətli serverə qoşuldu: %1$s</string>
+    <string name="vanadium_simple_auto_none">İşləyən server tapılmadı. Siyahını yeniləməyə çalışın.</string>
+    <string name="vanadium_simple_pick_location_title">Məkan seçin</string>
+    <string name="vanadium_credits_upstream">v2rayNG əsasında Vanadium estetikası və CUI prinsipləri ilə hazırlanıb</string>
 </resources>
